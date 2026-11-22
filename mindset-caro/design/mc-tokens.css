@@ -1,0 +1,57 @@
+/* ============================================================
+   MINDSET CARO — DESIGN TOKENS · "Blindaje Patrimonial"
+   Sistema: verde profundo + champaña + marfil (reemplaza crimson/near-black)
+   Fuente única de verdad. Importar en el React app y usar SOLO estos tokens.
+   Fuentes: Fraunces (display/serif) + Inter (texto/UI).
+   ============================================================ */
+:root{
+  /* marfil / ivory (base clara) */
+  --mc-bg:#F4F0E6;        /* fondo marfil */
+  --mc-surface:#FBF9F2;   /* tarjetas */
+  --mc-panel:#ECE5D4;     /* bandas suaves */
+  --mc-fg:#15271E;        /* tinta verde casi negro */
+  --mc-dim:#53625A;       /* texto secundario */
+  --mc-faint:#8A9187;     /* captions */
+  --mc-line:rgba(21,39,30,.14);
+  --mc-hair:rgba(21,39,30,.07);
+  --mc-inputbg:rgba(21,39,30,.035);
+
+  /* verde profundo (la firma — constante en claro y oscuro) */
+  --mc-forest:#103A2C;
+  --mc-forest-deep:#0B281E;
+  --mc-on-forest:#F4F0E6;
+  --mc-on-forest-dim:#B9C6B8;
+
+  /* champaña / oro (ÚNICO acento) */
+  --mc-champagne:#A9823C;         /* acento sobre marfil (contraste) */
+  --mc-champagne-bright:#CBAE74;  /* oro sobre verde/oscuro */
+  --mc-champagne-soft:rgba(169,130,60,.12);
+  --mc-champagne-ink:#1a140a;     /* texto sobre botón dorado */
+
+  --mc-radius:16px;
+  --mc-shadow:0 18px 50px rgba(16,58,44,.10);
+
+  --mc-font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --mc-font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+/* Tema oscuro = el verde se vuelve el fondo de la página */
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --mc-bg:#0C2A20; --mc-surface:#113A2C; --mc-panel:#0E3327;
+  --mc-fg:#F1ECDE; --mc-dim:#AEBCAF; --mc-faint:#7E8D80;
+  --mc-line:rgba(241,236,222,.13); --mc-hair:rgba(241,236,222,.07); --mc-inputbg:rgba(241,236,222,.05);
+  --mc-forest:#0A2017; --mc-forest-deep:#07160F;
+  --mc-champagne:#CBAE74; --mc-champagne-soft:rgba(203,174,116,.14);
+  --mc-shadow:0 18px 50px rgba(0,0,0,.4);
+}}
+:root[data-theme="dark"]{
+  --mc-bg:#0C2A20; --mc-surface:#113A2C; --mc-panel:#0E3327;
+  --mc-fg:#F1ECDE; --mc-dim:#AEBCAF; --mc-faint:#7E8D80;
+  --mc-line:rgba(241,236,222,.13); --mc-hair:rgba(241,236,222,.07); --mc-inputbg:rgba(241,236,222,.05);
+  --mc-forest:#0A2017; --mc-forest-deep:#07160F;
+  --mc-champagne:#CBAE74; --mc-champagne-soft:rgba(203,174,116,.14);
+  --mc-shadow:0 18px 50px rgba(0,0,0,.4);
+}
+
+/* Google Fonts (añadir al <head>):
+   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> */

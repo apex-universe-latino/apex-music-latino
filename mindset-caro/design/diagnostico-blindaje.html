@@ -1,0 +1,191 @@
+<title>Diagnóstico Mindset Caro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* Mindset Caro · Diagnóstico — ruleta + calculadora de protección (sistema Blindaje Patrimonial) */
+  :root{
+    --bg:#103A2C; --surface:#0E3327; --panel:#0B281E;
+    --fg:#F4F0E6; --dim:#B9C6B8; --faint:#7E8D80;
+    --line:rgba(203,174,116,.22); --hair:rgba(244,240,230,.08); --inputbg:rgba(244,240,230,.05);
+    --champagne:#CBAE74; --champagne-ink:#1a140a; --champagne-soft:rgba(203,174,116,.14);
+    --r:16px; --shadow:0 20px 60px rgba(0,0,0,.4);
+    color-scheme:dark;
+    --disp:'Fraunces',Georgia,serif; --body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  /* Single committed world: a deep-green diagnostic room. */
+  *,*::before,*::after{box-sizing:border-box;}
+  body{margin:0;background:
+      radial-gradient(1100px 500px at 50% -10%,rgba(203,174,116,.10),transparent 60%),var(--bg);
+    color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.55;}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:60;}
+  h1,h2,h3{margin:0;text-wrap:balance;}
+  .wrap{max-width:1060px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px));}
+  .eyebrow{font:700 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--champagne);}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--champagne);color:var(--champagne-ink);font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px;border:none;cursor:pointer;text-decoration:none;font-family:var(--body);transition:transform .15s;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--fg);}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+  header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:70;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair);}
+  .nav-in{display:flex;align-items:center;gap:20px;padding-block:15px;}
+  .brand{font-weight:900;font-size:20px;}.brand b{color:var(--champagne);}
+  .nav-in .back{margin-left:auto;font:600 13px/1 var(--body);color:var(--dim);text-decoration:none;}
+  .nav-in .back:hover{color:var(--fg);}
+
+  .hero{text-align:center;padding-block:52px 10px;}
+  .hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(32px,5.4vw,52px);letter-spacing:-.02em;margin-top:14px;line-height:1.03;}
+  .hero p{color:var(--dim);font-size:17px;margin:14px auto 0;max-width:560px;}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-block:40px 70px;align-items:start;}
+  @media (max-width:820px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow);}
+  .card h2{font-family:var(--disp);font-weight:600;font-size:24px;letter-spacing:-.01em;}
+  .card .k{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--champagne);}
+
+  /* wheel */
+  .wheelwrap{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:26px auto 0;}
+  .pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:22px solid var(--champagne);z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));}
+  .wheel{width:100%;height:100%;border-radius:50%;border:7px solid var(--champagne);position:relative;
+    background:conic-gradient(#124632 0 60deg,#0b2a1f 60deg 120deg,#124632 120deg 180deg,#0b2a1f 180deg 240deg,#124632 240deg 300deg,#0b2a1f 300deg 360deg);
+    transition:transform 4.3s cubic-bezier(.16,.84,.2,1);box-shadow:inset 0 0 40px rgba(0,0,0,.4);}
+  .wheel .seg{position:absolute;inset:0;}
+  .wheel .seg span{position:absolute;top:16px;left:50%;transform:translateX(-50%);color:var(--champagne);font-family:var(--disp);font-weight:700;font-size:19px;}
+  .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--champagne);color:var(--champagne-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;letter-spacing:.06em;z-index:2;}
+  .prize{margin-top:22px;text-align:center;min-height:52px;}
+  .prize .lbl{font-family:var(--disp);font-weight:600;font-size:21px;color:var(--champagne);}
+  .prize .mut{color:var(--dim);font-size:14px;}
+  .center{text-align:center;margin-top:20px;}
+
+  /* calculator */
+  .row{margin-top:20px;}
+  .row .top{display:flex;justify-content:space-between;align-items:baseline;}
+  .row .top label{font-weight:600;font-size:14px;}
+  .row .top .v{font-family:var(--disp);font-weight:600;color:var(--champagne);font-size:17px;font-variant-numeric:tabular-nums;}
+  input[type=range]{width:100%;margin-top:10px;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:var(--inputbg);outline:none;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--champagne);cursor:pointer;border:3px solid var(--surface);}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--champagne);cursor:pointer;border:3px solid var(--surface);}
+  .deps{display:flex;gap:8px;margin-top:12px;}
+  .deps button{flex:1;padding:11px 0;border-radius:11px;border:1px solid var(--line);background:var(--inputbg);color:var(--fg);font-weight:700;cursor:pointer;font-family:var(--body);}
+  .deps button.on{background:var(--champagne);color:var(--champagne-ink);border-color:var(--champagne);}
+  .result{margin-top:24px;border:1px solid var(--champagne);background:var(--champagne-soft);border-radius:var(--r);padding:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .result .blk .n{font-family:var(--disp);font-weight:600;font-size:26px;color:var(--champagne);font-variant-numeric:tabular-nums;}
+  .result .blk .l{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+  .fld{width:100%;background:var(--inputbg);border:1px solid var(--line);border-radius:11px;padding:14px 15px;color:var(--fg);font-family:var(--body);font-size:15px;outline:none;margin-top:12px;}
+  .fld:focus{border-color:var(--champagne);}
+  .foot{text-align:center;color:var(--faint);font-size:12px;padding-block:10px 40px;}
+</style>
+
+<header class="nav"><div class="wrap nav-in">
+  <div class="brand">MINDSET<b>CARO</b></div>
+  <a class="back" href="#">← Volver al inicio</a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Gira, calcula y gana</div>
+    <h1>Tu diagnóstico en 60 segundos</h1>
+    <p>Gira la ruleta por tu regalo y calcula cuánta protección necesita tu familia. Sin llamadas, sin formularios eternos.</p>
+  </div>
+
+  <div class="grid">
+    <!-- WHEEL -->
+    <div class="card">
+      <div class="k">Paso 1 · Tu regalo</div>
+      <h2>Gira la ruleta</h2>
+      <div class="wheelwrap">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel">
+          <div class="seg" style="transform:rotate(30deg)"><span>1</span></div>
+          <div class="seg" style="transform:rotate(90deg)"><span>2</span></div>
+          <div class="seg" style="transform:rotate(150deg)"><span>3</span></div>
+          <div class="seg" style="transform:rotate(210deg)"><span>4</span></div>
+          <div class="seg" style="transform:rotate(270deg)"><span>5</span></div>
+          <div class="seg" style="transform:rotate(330deg)"><span>6</span></div>
+        </div>
+        <div class="hub">GIRA</div>
+      </div>
+      <div class="prize" id="prize"><span class="mut">Toca "Girar" para descubrir tu regalo.</span></div>
+      <div class="center"><button class="btn" id="spinBtn">Girar la ruleta</button></div>
+    </div>
+
+    <!-- CALCULATOR -->
+    <div class="card">
+      <div class="k">Paso 2 · Tu protección</div>
+      <h2>Calcula tu blindaje</h2>
+      <div class="row">
+        <div class="top"><label>Tu edad</label><span class="v" id="ageV">38 años</span></div>
+        <input type="range" id="age" min="22" max="65" value="38">
+      </div>
+      <div class="row">
+        <div class="top"><label>Ingreso mensual</label><span class="v" id="incV">$8.000.000</span></div>
+        <input type="range" id="inc" min="1" max="30" value="8">
+      </div>
+      <div class="row">
+        <div class="top"><label>Personas que dependen de ti</label><span class="v" id="depV">1</span></div>
+        <div class="deps" id="deps">
+          <button data-d="0">0</button><button class="on" data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button><button data-d="4">4+</button>
+        </div>
+      </div>
+      <div class="result">
+        <div class="blk"><div class="n" id="cov">$—</div><div class="l">Cobertura sugerida</div></div>
+        <div class="blk"><div class="n" id="mon">$—</div><div class="l">Desde / mes aprox.</div></div>
+      </div>
+      <input class="fld" id="c-nombre" placeholder="Nombre" autocomplete="name">
+      <input class="fld" id="c-whatsapp" placeholder="WhatsApp" inputmode="tel" autocomplete="tel">
+      <button class="btn" id="calcSend" style="width:100%;justify-content:center;margin-top:14px;">Recibir mi plan estimado →</button>
+      <div id="calcDone" hidden style="text-align:center;color:var(--champagne);font-weight:600;margin-top:14px;">✓ ¡Listo! Carolina te contactará por WhatsApp.</div>
+    </div>
+  </div>
+  <div class="foot">Estimaciones referenciales · el plan final se define en tu diagnóstico con Carolina.</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var prizes=['Guía: Blinda tu Futuro','20% en tu 1ª póliza','Sesión 1:1 gratis','Playbook de Ventas','Audio Mindset','Masterclass gratis'];
+  var wheel=document.getElementById('wheel'),prize=document.getElementById('prize'),spinBtn=document.getElementById('spinBtn');
+  var deg=0,spinning=false;
+  spinBtn.addEventListener('click',function(){
+    if(spinning)return; spinning=true; prize.innerHTML='<span class="mut">Girando…</span>';
+    var idx=Math.floor(Math.random()*prizes.length), seg=360/prizes.length;
+    deg = deg - (deg%360) + 360*5 + (360-(idx*seg+seg/2));
+    wheel.style.transform='rotate('+deg+'deg)';
+    setTimeout(function(){spinning=false;prize.innerHTML='<div class="lbl">🎁 '+prizes[idx]+'</div><div class="mut">Completa el paso 2 para reclamarlo.</div>';window._prize=prizes[idx];},4400);
+  });
+
+  // calculator
+  var age=document.getElementById('age'),inc=document.getElementById('inc');
+  var ageV=document.getElementById('ageV'),incV=document.getElementById('incV'),depV=document.getElementById('depV');
+  var cov=document.getElementById('cov'),mon=document.getElementById('mon');
+  var dep=1;
+  function cop(n){return '$'+Math.round(n).toLocaleString('es-CO');}
+  function calc(){
+    var a=+age.value, ingreso=+inc.value*1e6;
+    var coverage=ingreso*120*(1+dep*0.15);
+    var monthly=coverage*0.005*(1+(a-30)*0.03)/12;
+    ageV.textContent=a+' años'; incV.textContent=cop(ingreso); depV.textContent=(dep>=4?'4+':dep);
+    cov.textContent=cop(coverage); mon.textContent=cop(monthly);
+  }
+  age.addEventListener('input',calc); inc.addEventListener('input',calc);
+  Array.prototype.forEach.call(document.querySelectorAll('#deps button'),function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#deps button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); dep=+b.getAttribute('data-d'); calc();
+    });
+  });
+  calc();
+
+  document.getElementById('calcSend').addEventListener('click',function(){
+    var payload={source:'mindsetcaro.com',objective:'familia',prize:window._prize||null,
+      nombre:(document.getElementById('c-nombre').value||'').trim(),
+      whatsapp:(document.getElementById('c-whatsapp').value||'').trim(),
+      age:+age.value, ingreso_cop:+inc.value*1e6, dependientes:dep,
+      coverage_cop:cov.textContent, monthly_cop:mon.textContent};
+    if(!payload.nombre){document.getElementById('c-nombre').style.borderColor='#c0552e';return;}
+    try{fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});}catch(e){}
+    document.getElementById('calcDone').hidden=false;
+  });
+})();
+</script>
