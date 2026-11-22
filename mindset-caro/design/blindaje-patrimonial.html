@@ -1,0 +1,447 @@
+<title>Mindset Caro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Mindset Caro · Blindaje Patrimonial ----------
+     Layout: ivory editorial canvas, a single deep-green signature hero band,
+     champagne gold as the one accent. Private-bank restraint. ---------- */
+  :root{
+    /* marfil / ivory base */
+    --bg:#F4F0E6; --surface:#FBF9F2; --panel:#ECE5D4;
+    --fg:#15271E; --dim:#53625A; --faint:#8A9187;
+    --line:rgba(21,39,30,.14); --hair:rgba(21,39,30,.07); --inputbg:rgba(21,39,30,.035);
+    /* verde profundo — the signature, constant in both themes */
+    --forest:#103A2C; --forest-deep:#0B281E; --on-forest:#F4F0E6; --on-forest-dim:#B9C6B8;
+    /* champaña / gold accent */
+    --champagne:#A9823C; --champagne-bright:#CBAE74; --champagne-soft:rgba(169,130,60,.12);
+    --accent:var(--champagne); --ring:rgba(203,174,116,.5);
+    --r:16px; --shadow:0 18px 50px rgba(16,58,44,.10); --shadow-sm:0 8px 24px rgba(16,58,44,.08);
+    color-scheme:light;
+    --disp:'Fraunces',Georgia,'Times New Roman',serif;
+    --body:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#0C2A20; --surface:#113A2C; --panel:#0E3327;
+    --fg:#F1ECDE; --dim:#AEBCAF; --faint:#7E8D80;
+    --line:rgba(241,236,222,.13); --hair:rgba(241,236,222,.07); --inputbg:rgba(241,236,222,.05);
+    --forest:#0A2017; --forest-deep:#07160F; --on-forest:#F4F0E6; --on-forest-dim:#B9C6B8;
+    --champagne:#CBAE74; --accent:var(--champagne-bright); --champagne-soft:rgba(203,174,116,.14);
+    --shadow:0 18px 50px rgba(0,0,0,.4); --shadow-sm:0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0C2A20; --surface:#113A2C; --panel:#0E3327;
+    --fg:#F1ECDE; --dim:#AEBCAF; --faint:#7E8D80;
+    --line:rgba(241,236,222,.13); --hair:rgba(241,236,222,.07); --inputbg:rgba(241,236,222,.05);
+    --forest:#0A2017; --forest-deep:#07160F; --on-forest:#F4F0E6; --on-forest-dim:#B9C6B8;
+    --champagne:#CBAE74; --accent:var(--champagne-bright); --champagne-soft:rgba(203,174,116,.14);
+    --shadow:0 18px 50px rgba(0,0,0,.4); --shadow-sm:0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.5;}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60;}
+  ::selection{background:var(--champagne-soft);color:var(--fg);}
+  h1,h2,h3{text-wrap:balance;margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));}
+  .eyebrow{font:700 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--champagne);}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px;text-decoration:none;border:none;cursor:pointer;font-family:var(--body);transition:transform .15s ease,box-shadow .2s ease;}
+  .btn-gold{background:var(--champagne);color:#1a140a;box-shadow:0 10px 26px var(--champagne-soft);}
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--fg);}
+  .btn-ghost:hover{border-color:var(--champagne);}
+  .btn-forest{background:var(--forest);color:var(--on-forest);}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+  /* ---- NAV ---- */
+  header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:70;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);}
+  .nav-in{display:flex;align-items:center;gap:26px;padding-block:16px;}
+  .brand{font-weight:900;font-size:21px;letter-spacing:-.02em;}
+  .brand b{color:var(--champagne);font-weight:900;}
+  .nav-links{flex:1;display:flex;gap:26px;font-size:14.5px;color:var(--dim);font-weight:500;}
+  .nav-links a{text-decoration:none;}
+  .nav-links a:hover{color:var(--fg);}
+  .icon-btn{display:flex;align-items:center;gap:7px;background:var(--inputbg);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:9px 14px;cursor:pointer;font:600 13px/1 var(--body);}
+  @media (max-width:860px){.nav-links{display:none;}}
+
+  /* ---- HERO ---- */
+  .hero{background:var(--forest);color:var(--on-forest);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;top:-180px;right:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(203,174,116,.18),transparent 68%);}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;padding-block:76px 72px;}
+  .hero .eyebrow{color:var(--champagne-bright);}
+  .hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(44px,7vw,76px);line-height:1.0;letter-spacing:-.02em;margin-top:22px;}
+  .hero h1 i{font-style:normal;color:var(--champagne-bright);}
+  .hero p.lead{font-size:18px;line-height:1.6;color:var(--on-forest-dim);margin-top:22px;max-width:470px;}
+  .hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .portrait{aspect-ratio:4/5;max-width:100%;border-radius:22px;border:1px solid rgba(203,174,116,.35);background:
+      linear-gradient(160deg,#16493789,#0b281ecc),
+      repeating-linear-gradient(45deg,#13412f,#13412f 16px,#154935 16px,#154935 32px);
+    display:flex;align-items:flex-end;justify-content:flex-start;padding:22px;color:var(--on-forest-dim);font:500 12px/1.5 var(--body);box-shadow:var(--shadow);position:relative;}
+  .portrait::before{content:"◆";position:absolute;top:18px;right:20px;color:var(--champagne-bright);font-size:14px;}
+  @media (max-width:860px){.hero-in{grid-template-columns:1fr;gap:34px;padding-block:52px 54px;}.portrait{order:-1;max-width:360px;}}
+
+  /* ---- AUTHORITY STRIP ---- */
+  .authority{background:var(--panel);border-bottom:1px solid var(--hair);}
+  .authority-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-block:38px;}
+  .stat{text-align:center;padding:4px 16px;border-right:1px solid var(--hair);}
+  .stat:last-child{border-right:none;}
+  .stat .n{font-family:var(--disp);font-weight:600;font-size:40px;letter-spacing:-.02em;line-height:1;}
+  .stat .l{font-size:13px;color:var(--faint);margin-top:8px;}
+  @media (max-width:720px){.authority-grid{grid-template-columns:1fr 1fr;gap:22px 0;}.stat:nth-child(2){border-right:none;}}
+
+  /* ---- SECTION SHELL ---- */
+  section{padding-block:84px;}
+  .sec-head h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.02em;margin-top:14px;}
+  .lead-dim{font-size:16px;color:var(--dim);margin-top:14px;max-width:580px;}
+
+  /* ---- PILLARS ---- */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;}
+  .pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .2s ease;}
+  .pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .pillar .num{font-family:var(--disp);font-weight:600;font-size:34px;color:var(--champagne);line-height:1;}
+  .pillar h3{font-size:21px;font-weight:700;margin-top:14px;}
+  .pillar .tag{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:8px;}
+  .pillar p{font-size:14.5px;line-height:1.6;color:var(--dim);margin-top:15px;}
+  .pillar .more{margin-top:20px;display:inline-block;font-weight:600;font-size:14px;color:var(--fg);border-bottom:2px solid var(--champagne);padding-bottom:3px;}
+  @media (max-width:820px){.cards3{grid-template-columns:1fr;}}
+
+  /* ---- BENEFITS ---- */
+  .benefits{background:var(--panel);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);}
+  .benefits-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:center;}
+  .benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .benefit{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;}
+  .benefit .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--forest);color:var(--champagne-bright);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .benefit span.t{font-size:14.5px;line-height:1.5;}
+  @media (max-width:820px){.benefits-in{grid-template-columns:1fr;gap:30px;}}
+  @media (max-width:520px){.benefit-grid{grid-template-columns:1fr;}}
+
+  /* ---- MEDIA ---- */
+  .reels{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;margin-top:30px;}
+  .reel{flex:none;width:168px;aspect-ratio:9/16;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--panel));position:relative;display:flex;align-items:center;justify-content:center;}
+  .reel .play{width:44px;height:44px;border-radius:50%;background:var(--champagne);color:#1a140a;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:var(--shadow-sm);}
+  .reel .lbl{position:absolute;bottom:10px;left:12px;font:700 10px/1 var(--body);letter-spacing:.1em;color:var(--faint);}
+  .podrow{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:22px;}
+  .pod-feat{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,var(--forest),var(--forest-deep));color:var(--on-forest);min-height:210px;display:flex;align-items:flex-end;padding:28px;}
+  .pod-feat .k{font:700 11px/1 var(--body);letter-spacing:.12em;color:var(--champagne-bright);}
+  .pod-feat .ti{font-family:var(--disp);font-weight:600;font-size:25px;margin-top:8px;}
+  .ep{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
+  .ep .pl{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--champagne);display:flex;align-items:center;justify-content:center;}
+  .ep .n{font:700 11px/1 var(--body);letter-spacing:.08em;color:var(--champagne);}
+  .ep .ti{font-size:14px;margin-top:4px;}
+  @media (max-width:760px){.podrow{grid-template-columns:1fr;}}
+
+  /* ---- TESTIMONIALS ---- */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:38px;}
+  .quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px;}
+  .quote .mark{font-family:var(--disp);color:var(--champagne);font-size:40px;line-height:.6;}
+  .quote p{font-size:16px;line-height:1.6;margin-top:8px;}
+  .quote .who{font:600 13px/1 var(--body);color:var(--faint);margin-top:18px;}
+  @media (max-width:720px){.quotes{grid-template-columns:1fr;}}
+
+  /* ---- DIAGNOSTIC FORM ---- */
+  .diag{background:var(--forest);color:var(--on-forest);position:relative;overflow:hidden;}
+  .diag::after{content:"";position:absolute;bottom:-160px;left:50%;transform:translateX(-50%);width:760px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(203,174,116,.14),transparent 70%);}
+  .diag .eyebrow{color:var(--champagne-bright);}
+  .diag h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.02em;margin-top:12px;}
+  .diag .sub{color:var(--on-forest-dim);margin-top:12px;}
+  .panelcard{position:relative;z-index:1;margin-top:44px;display:grid;grid-template-columns:1fr 1fr;border-radius:22px;overflow:hidden;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);}
+  .profiler{padding:36px;border-right:1px solid var(--hair);}
+  .segs{display:flex;gap:8px;margin-bottom:24px;}
+  .seg{height:5px;border-radius:3px;flex:1;background:var(--hair);transition:background .3s;}
+  .seg.on{background:var(--champagne);}
+  .step-k{font:700 11px/1 var(--body);letter-spacing:.12em;color:var(--champagne);}
+  .step-q{font-size:24px;font-weight:800;margin-top:8px;letter-spacing:-.01em;}
+  .opt{text-align:left;width:100%;background:var(--inputbg);border:1px solid var(--line);border-radius:12px;padding:17px 19px;color:var(--fg);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:var(--body);margin-top:12px;transition:border-color .15s,background .15s;}
+  .opt:hover{border-color:var(--champagne);background:var(--champagne-soft);}
+  .opt .ol{font-size:16px;font-weight:700;}
+  .opt .ot{font:600 11px/1.6 var(--body);letter-spacing:.06em;color:var(--faint);text-transform:uppercase;}
+  .opt .arr{color:var(--champagne);font-size:19px;}
+  .fld{width:100%;background:var(--inputbg);border:1px solid var(--line);border-radius:11px;padding:15px 16px;color:var(--fg);font-family:var(--body);font-size:15px;outline:none;margin-top:12px;}
+  .fld:focus{border-color:var(--champagne);}
+  .back{background:none;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:6px 12px;cursor:pointer;font:500 13px/1 var(--body);}
+  .gift{position:relative;padding:36px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;min-height:430px;}
+  .gift .k{position:absolute;top:18px;right:20px;font:700 10px/1 var(--body);letter-spacing:.14em;color:var(--faint);}
+  .gift .fmt{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.1em;color:#1a140a;background:var(--champagne);padding:7px 13px;border-radius:999px;}
+  .gift .cover{aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--panel));display:flex;align-items:center;justify-content:center;margin-top:18px;color:var(--faint);font-size:30px;}
+  .gift .gt{font-family:var(--disp);font-weight:600;font-size:23px;margin-top:20px;}
+  .gift .gd{font-size:14px;line-height:1.6;color:var(--dim);margin-top:10px;}
+  .gift .hint{margin-top:18px;font:700 11px/1.4 var(--body);letter-spacing:.04em;color:var(--champagne);}
+  @media (max-width:760px){.panelcard{grid-template-columns:1fr;}.profiler{border-right:none;border-bottom:1px solid var(--hair);}.gift{min-height:0;}}
+
+  /* ---- BIG CTA ---- */
+  .bigcta{text-align:center;}
+  .bigcta h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.02em;margin-top:12px;}
+  .bigcta p{font-size:16px;color:var(--dim);margin:14px auto 0;max-width:560px;}
+
+  /* ---- COMMUNITY ---- */
+  .community{display:flex;align-items:center;gap:24px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:30px;}
+  .community .ic{flex:none;width:58px;height:58px;border-radius:14px;background:var(--forest);color:var(--champagne-bright);display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .community .ct{font-size:22px;font-weight:800;}
+  .community .cs{font-size:14px;color:var(--dim);margin-top:4px;}
+
+  /* ---- FOOTER ---- */
+  footer{background:var(--forest-deep);color:var(--on-forest);}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:34px;}
+  .foot-in .fb{font-weight:900;font-size:18px;}
+  .foot-in .fb b{color:var(--champagne-bright);}
+  .foot-in .fb small{font-weight:400;font-size:12px;color:var(--on-forest-dim);margin-left:8px;}
+  .foot-links{display:flex;gap:20px;font:500 13px/1 var(--body);color:var(--on-forest-dim);flex-wrap:wrap;}
+</style>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand">MINDSET<b>CARO</b></div>
+    <nav class="nav-links">
+      <a href="#pilares">Blindaje</a>
+      <a href="#beneficios">Metas</a>
+      <a href="#testimonios">Casos</a>
+      <a href="#contenido">Blog</a>
+      <a href="#comunidad">Comunidad</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema">☾ Tema</button>
+    <a href="#diagnostico" class="btn btn-gold" data-cms-field="nav.cta">Diagnóstico gratis</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <div class="eyebrow" data-cms-field="hero.eyebrow">Bienestar · Planificación · Patrimonio</div>
+      <h1 data-cms-field="hero.title">Blindaje <i>Patrimonial</i></h1>
+      <p class="lead" data-cms-field="hero.subtitle">Asegura tu capital desde el día uno. Planifica, protege y haz crecer tu patrimonio con una estrategia financiera a largo plazo — sin necesidad de ser millonario para empezar.</p>
+      <div class="hero-ctas">
+        <a href="#diagnostico" class="btn btn-gold" data-cms-field="hero.cta">Descubre cómo →</a>
+        <a href="#diagnostico" class="btn btn-ghost" style="color:var(--on-forest);border-color:rgba(203,174,116,.4);">Diagnóstico gratis</a>
+      </div>
+    </div>
+    <div class="portrait" data-cms-field="hero.photo">[ Foto hero · Carolina — retrato editorial ]</div>
+  </div>
+</div>
+
+<!-- ===================== AUTHORITY ===================== -->
+<div class="authority">
+  <div class="wrap authority-grid">
+    <div class="stat"><div class="n" data-cms-field="authority.1">20+</div><div class="l">años de experiencia</div></div>
+    <div class="stat"><div class="n" data-cms-field="authority.2">Top 2%</div><div class="l">asesores</div></div>
+    <div class="stat"><div class="n" data-cms-field="authority.3">+500</div><div class="l">familias asesoradas</div></div>
+    <div class="stat"><div class="n" data-cms-field="authority.4">Cert.</div><div class="l">asesora certificada</div></div>
+  </div>
+</div>
+
+<!-- ===================== PILLARS ===================== -->
+<section id="pilares"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Los 3 pilares</div>
+    <h2>¿Cuál es tu objetivo?</h2>
+  </div>
+  <div class="cards3">
+    <div class="pillar"><div class="num">01</div><h3 data-cms-field="pillar.1.title">Proteger a mi familia</h3><div class="tag">Seguros · Blindaje</div><p data-cms-field="pillar.1.body">Seguros de vida y ahorro para blindar a quienes más amas ante lo inesperado — la base de todo patrimonio.</p><span class="more">Saber más →</span></div>
+    <div class="pillar"><div class="num">02</div><h3 data-cms-field="pillar.2.title">Multiplicar mis ventas</h3><div class="tag">Ventas · Negocios</div><p data-cms-field="pillar.2.body">Estrategia y mentalidad de cierre para vender más, con método y sin improvisar.</p><span class="more">Saber más →</span></div>
+    <div class="pillar"><div class="num">03</div><h3 data-cms-field="pillar.3.title">Cambiar mi mentalidad</h3><div class="tag">Mindset · Lifestyle</div><p data-cms-field="pillar.3.body">La mentalidad financiera que transforma tu relación con el dinero y tu futuro.</p><span class="more">Saber más →</span></div>
+  </div>
+</div></section>
+
+<!-- ===================== BENEFITS ===================== -->
+<div class="benefits"><section style="padding-block:72px;"><div class="wrap benefits-in">
+  <div>
+    <div class="eyebrow">Con qué te ayudo</div>
+    <h2 style="font-family:var(--disp);font-weight:600;font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;margin-top:14px;line-height:1.1;">Decisiones estratégicas, con respaldo.</h2>
+    <p class="lead-dim">Una estructura financiera sólida y con propósito, diseñada para tu momento de vida.</p>
+  </div>
+  <div class="benefit-grid">
+    <div class="benefit"><span class="tick">✓</span><span class="t" data-cms-field="benefit.1">Garantiza tu retiro con capital asegurado</span></div>
+    <div class="benefit"><span class="tick">✓</span><span class="t" data-cms-field="benefit.2">Invierte en el S&amp;P 500 y portafolios globales</span></div>
+    <div class="benefit"><span class="tick">✓</span><span class="t" data-cms-field="benefit.3">Protege a tu familia ante lo inesperado</span></div>
+    <div class="benefit"><span class="tick">✓</span><span class="t" data-cms-field="benefit.4">Asegura la educación de tus hijos</span></div>
+  </div>
+</div></section></div>
+
+<!-- ===================== CONTENT / MEDIA ===================== -->
+<section id="contenido"><div class="wrap">
+  <div class="sec-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div><div class="eyebrow">Contenido</div><h2>Aprende todos los días</h2></div>
+    <span style="font:500 13px/1 var(--body);color:var(--faint);">Reels · Podcast · desliza →</span>
+  </div>
+  <div class="reels">
+    <div class="reel" data-cms-field="media.reel.1"><span class="play">▶</span><span class="lbl">REEL</span></div>
+    <div class="reel" data-cms-field="media.reel.2"><span class="play">▶</span><span class="lbl">REEL</span></div>
+    <div class="reel" data-cms-field="media.reel.3"><span class="play">▶</span><span class="lbl">REEL</span></div>
+    <div class="reel" data-cms-field="media.reel.4"><span class="play">▶</span><span class="lbl">REEL</span></div>
+    <div class="reel" data-cms-field="media.reel.5"><span class="play">▶</span><span class="lbl">REEL</span></div>
+    <div class="reel" data-cms-field="media.reel.6"><span class="play">▶</span><span class="lbl">REEL</span></div>
+  </div>
+  <div class="podrow">
+    <div class="pod-feat" data-cms-field="media.podcast.featured"><div><div class="k">PODCAST · EPISODIO DESTACADO</div><div class="ti">Rompiendo mitos del dinero</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="ep"><span class="pl">▶</span><div><div class="n">EP 12</div><div class="ti" data-cms-field="media.podcast.1">Rompiendo mitos del dinero</div></div></div>
+      <div class="ep"><span class="pl">▶</span><div><div class="n">EP 11</div><div class="ti" data-cms-field="media.podcast.2">La regla del 50/30/20</div></div></div>
+      <div class="ep"><span class="pl">▶</span><div><div class="n">EP 10</div><div class="ti" data-cms-field="media.podcast.3">Cómo blindar a tu familia</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<div class="benefits"><section id="testimonios"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Testimonios</div><h2>Familias que ya viven con tranquilidad</h2></div>
+  <div class="quotes">
+    <div class="quote"><div class="mark">“</div><p data-cms-field="testimonial.1">Reemplazar con un testimonio real de una clienta — cercano y aterrizado a su momento de vida.</p><div class="who" data-cms-field="testimonial.1.name">— Nombre, Ciudad</div></div>
+    <div class="quote"><div class="mark">“</div><p data-cms-field="testimonial.2">Reemplazar con un segundo testimonio real que hable de tranquilidad y respaldo.</p><div class="who" data-cms-field="testimonial.2.name">— Nombre, Ciudad</div></div>
+  </div>
+</div></section></div>
+
+<!-- ===================== DIAGNOSTIC FORM ===================== -->
+<div class="diag" id="diagnostico"><section><div class="wrap">
+  <div style="text-align:center;">
+    <div class="eyebrow">Diagnóstico + regalo</div>
+    <h2>Responde y desbloquea tu regalo</h2>
+    <p class="sub">Cada respuesta revela el recurso hecho para ti · perfilado progresivo.</p>
+  </div>
+  <div class="panelcard">
+    <!-- LEFT: profiler -->
+    <div class="profiler">
+      <div class="segs"><div class="seg on" id="s1"></div><div class="seg" id="s2"></div><div class="seg" id="s3"></div></div>
+
+      <div id="step1">
+        <div class="step-k">PASO 1 / 3</div>
+        <div class="step-q">¿Cuál es tu objetivo principal?</div>
+        <button class="opt" data-obj="familia"><span><span class="ol">Proteger a mi familia</span><br><span class="ot">Seguros · Blindaje</span></span><span class="arr">→</span></button>
+        <button class="opt" data-obj="ventas"><span><span class="ol">Multiplicar mis ventas</span><br><span class="ot">Ventas · Negocios</span></span><span class="arr">→</span></button>
+        <button class="opt" data-obj="mindset"><span><span class="ol">Cambiar mi mentalidad</span><br><span class="ot">Mindset · Lifestyle</span></span><span class="arr">→</span></button>
+      </div>
+
+      <div id="step2" hidden>
+        <div style="display:flex;align-items:center;gap:12px;"><button class="back" id="backBtn">← Atrás</button><div class="step-k">PASO 2 / 3</div></div>
+        <div class="step-q" style="margin-top:16px;">¿A dónde te enviamos tu regalo?</div>
+        <input class="fld" id="f-nombre" placeholder="Nombre" autocomplete="name">
+        <input class="fld" id="f-email" placeholder="Email" type="email" autocomplete="email">
+        <input class="fld" id="f-whatsapp" placeholder="WhatsApp" inputmode="tel" autocomplete="tel">
+        <select class="fld" id="f-education" aria-label="Nivel de educación">
+          <option value="" disabled selected>Nivel de educación</option>
+          <option>Bachillerato</option><option>Técnico / Tecnólogo</option><option>Universitario</option><option>Posgrado</option>
+        </select>
+        <button class="btn btn-gold" id="submitBtn" data-cms-field="form.cta" style="width:100%;justify-content:center;margin-top:16px;">Desbloquear mi regalo</button>
+        <div style="font:600 11px/1.5 var(--body);color:var(--faint);margin-top:12px;text-align:center;">Tus datos quedan protegidos. Carolina te contactará por WhatsApp.</div>
+      </div>
+
+      <div id="step3" hidden style="text-align:center;padding:14px 0;">
+        <div style="width:62px;height:62px;margin:0 auto;border-radius:50%;background:var(--forest);color:var(--champagne-bright);display:flex;align-items:center;justify-content:center;font-size:28px;">✓</div>
+        <div style="font-family:var(--disp);font-weight:600;font-size:26px;margin-top:16px;">¡Listo! Revisa tu correo</div>
+        <p style="font-size:14px;color:var(--dim);margin-top:10px;">Tu regalo va en camino. Carolina te contactará por WhatsApp.</p>
+        <button class="btn btn-ghost" id="resetBtn" style="margin-top:18px;">Reiniciar</button>
+      </div>
+    </div>
+    <!-- RIGHT: gift -->
+    <div class="gift">
+      <div class="k">TU REGALO</div>
+      <div id="giftLocked">
+        <div class="cover">🔒</div>
+        <div class="gt">Elige tu objetivo</div>
+        <div class="gd">Tu regalo cambia según lo que más necesitas. Responde el paso 1 y se revela aquí.</div>
+      </div>
+      <div id="giftReveal" hidden>
+        <span class="fmt" id="giftFmt">GUÍA PDF</span>
+        <div class="cover" id="giftCover">★</div>
+        <div class="gt" id="giftTitle"></div>
+        <div class="gd" id="giftDesc"></div>
+        <div class="hint">↓ completa tus datos para desbloquearlo</div>
+      </div>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- ===================== BIG CTA ===================== -->
+<section class="bigcta"><div class="wrap" style="max-width:840px;">
+  <div class="eyebrow">Calcula y gana en 60 segundos</div>
+  <h2>Tu diagnóstico + un regalo, al instante</h2>
+  <p>Calcula tu protección y recibe el recurso exacto para tu momento. Sin llamadas, sin formularios eternos.</p>
+  <a href="#diagnostico" class="btn btn-forest" data-cms-field="diagnostico.cta" style="margin-top:28px;">Empezar mi diagnóstico →</a>
+</div></section>
+
+<!-- ===================== COMMUNITY ===================== -->
+<section id="comunidad" style="padding-top:0;"><div class="wrap">
+  <div class="community">
+    <div class="ic">◓</div>
+    <div style="flex:1;min-width:230px;">
+      <div class="ct" data-cms-field="community.title">Únete a la comunidad</div>
+      <div class="cs" data-cms-field="community.subtitle">Tips diarios, networking y Q&amp;A en vivo con Carolina.</div>
+    </div>
+    <a href="#diagnostico" class="btn btn-gold" data-cms-field="community.cta">Entrar gratis</a>
+  </div>
+</div></section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer><div class="wrap foot-in">
+  <div class="fb">MINDSET<b>CARO</b><small>· Apex Modelos Latino</small></div>
+  <div class="foot-links" data-cms-field="footer.links"><span>Instagram</span><span>YouTube</span><span>Podcast</span><span>WhatsApp</span></div>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  // ---- theme toggle (per-viewer convenience) ----
+  var root=document.documentElement, tb=document.getElementById('themeBtn');
+  function sysDark(){try{return matchMedia('(prefers-color-scheme:dark)').matches;}catch(e){return false;}}
+  function curDark(){var t=root.getAttribute('data-theme');return t?t==='dark':sysDark();}
+  function paint(){tb.textContent=curDark()?'☀ Tema':'☾ Tema';}
+  try{var saved=localStorage.getItem('mc-theme');if(saved)root.setAttribute('data-theme',saved);}catch(e){}
+  paint();
+  tb.addEventListener('click',function(){var d=!curDark();root.setAttribute('data-theme',d?'dark':'light');try{localStorage.setItem('mc-theme',d?'dark':'light');}catch(e){}paint();});
+
+  // ---- progressive-profiling form ----
+  var gifts={
+    familia:{fmt:'GUÍA PDF',cover:'🛡️',title:'Los 3 Pilares para Blindar tu Futuro',desc:'El checklist para proteger a tu familia ante lo inesperado.'},
+    ventas:{fmt:'PLAYBOOK',cover:'📈',title:'7 Cierres que Multiplican tus Ventas',desc:'Los guiones y la mentalidad para vender con método.'},
+    mindset:{fmt:'AUDIO TRAINING',cover:'🎧',title:'El Mindset Correcto para tus Finanzas',desc:'30 min para reprogramar tu relación con el dinero.'}
+  };
+  var state={objective:null};
+  var step1=document.getElementById('step1'),step2=document.getElementById('step2'),step3=document.getElementById('step3');
+  var s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3');
+  var gLock=document.getElementById('giftLocked'),gRev=document.getElementById('giftReveal');
+
+  function show(step){
+    step1.hidden=step!==1; step2.hidden=step!==2; step3.hidden=step!==3;
+    s1.classList.toggle('on',step>=1); s2.classList.toggle('on',step>=2); s3.classList.toggle('on',step>=3);
+  }
+  function revealGift(key){
+    var g=gifts[key]; if(!g)return;
+    document.getElementById('giftFmt').textContent=g.fmt;
+    document.getElementById('giftCover').textContent=g.cover;
+    document.getElementById('giftTitle').textContent=g.title;
+    document.getElementById('giftDesc').textContent=g.desc;
+    gLock.hidden=true; gRev.hidden=false;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){state.objective=b.getAttribute('data-obj');revealGift(state.objective);show(2);});
+  });
+  document.getElementById('backBtn').addEventListener('click',function(){show(1);});
+  document.getElementById('resetBtn').addEventListener('click',function(){state.objective=null;gLock.hidden=false;gRev.hidden=true;show(1);});
+
+  document.getElementById('submitBtn').addEventListener('click',function(){
+    var payload={
+      source:'mindsetcaro.com', objective:state.objective,
+      prize: state.objective&&gifts[state.objective]?gifts[state.objective].title:null,
+      nombre:(document.getElementById('f-nombre').value||'').trim(),
+      email:(document.getElementById('f-email').value||'').trim(),
+      whatsapp:(document.getElementById('f-whatsapp').value||'').trim(),
+      education:(document.getElementById('f-education').value||'').trim()
+    };
+    if(!payload.nombre||!payload.email){
+      var em=document.getElementById('f-email'); em.style.borderColor='#c0552e';
+      if(!payload.nombre)document.getElementById('f-nombre').style.borderColor='#c0552e';
+      return;
+    }
+    // Live site posts to the lead gateway; in the preview this fails silently and we still confirm.
+    try{
+      fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
+    }catch(e){}
+    show(3);
+  });
+})();
+</script>
