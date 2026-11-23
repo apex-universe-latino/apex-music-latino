@@ -2,13 +2,13 @@
    MINDSET CARO — DESIGN TOKENS · "Blindaje Patrimonial"
    Sistema: verde profundo + champaña + marfil (reemplaza crimson/near-black)
    Fuente única de verdad. Importar en el React app y usar SOLO estos tokens.
-   Fuentes: Fraunces (display/serif) + Inter (texto/UI).
+   Fuentes: Space Grotesk (display/serif) + Inter (texto/UI).
    ============================================================ */
 :root{
   /* marfil / ivory (base clara) */
-  --mc-bg:#F4F0E6;        /* fondo marfil */
-  --mc-surface:#FBF9F2;   /* tarjetas */
-  --mc-panel:#ECE5D4;     /* bandas suaves */
+  --mc-bg:#FFFFFF;        /* fondo marfil */
+  --mc-surface:#FFFFFF;   /* tarjetas */
+  --mc-panel:#F5F5F3;     /* bandas suaves */
   --mc-fg:#15271E;        /* tinta verde casi negro */
   --mc-dim:#53625A;       /* texto secundario */
   --mc-faint:#8A9187;     /* captions */
@@ -31,7 +31,7 @@
   --mc-radius:16px;
   --mc-shadow:0 18px 50px rgba(16,58,44,.10);
 
-  --mc-font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --mc-font-display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mc-font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 
@@ -54,4 +54,4 @@
 }
 
 /* Google Fonts (añadir al <head>):
-   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> */
+   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> */
