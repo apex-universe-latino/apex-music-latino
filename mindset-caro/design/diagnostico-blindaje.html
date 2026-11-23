@@ -6,31 +6,45 @@
 <style>
   /* Mindset Caro · Diagnóstico — ruleta + calculadora de protección (sistema Blindaje Patrimonial) */
   :root{
-    --bg:#103A2C; --surface:#0E3327; --panel:#0B281E;
-    --fg:#F4F0E6; --dim:#B9C6B8; --faint:#7E8D80;
-    --line:rgba(203,174,116,.22); --hair:rgba(244,240,230,.08); --inputbg:rgba(244,240,230,.05);
-    --champagne:#CBAE74; --champagne-ink:#1a140a; --champagne-soft:rgba(203,174,116,.14);
-    --r:16px; --shadow:0 20px 60px rgba(0,0,0,.4);
-    color-scheme:dark;
+    --bg:#FCFBF8; --surface:#FFFFFF; --panel:#F2EFE6;
+    --fg:#15231C; --dim:#51605A; --faint:#8A9187;
+    --line:rgba(21,39,30,.12); --hair:rgba(21,39,30,.06); --inputbg:rgba(21,39,30,.03);
+    --forest:#0E4A37; --forest-deep:#0A3528; --on-forest:#F6F2E8;
+    --champagne:#A9823C; --champagne-bright:#C6A15B; --champagne-ink:#1a140a; --champagne-soft:rgba(169,130,60,.12);
+    --r:16px; --shadow:0 24px 60px rgba(16,58,44,.12);
+    color-scheme:light;
     --disp:'Fraunces',Georgia,serif; --body:'Inter',system-ui,-apple-system,sans-serif;
   }
-  /* Single committed world: a deep-green diagnostic room. */
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#0B241B; --surface:#0F3326; --panel:#0D2C21;
+    --fg:#F1ECDE; --dim:#AEBCAF; --faint:#7E8D80;
+    --line:rgba(241,236,222,.12); --hair:rgba(241,236,222,.06); --inputbg:rgba(241,236,222,.05);
+    --forest:#0F573F; --champagne:#C6A15B; --champagne-bright:#D8BC82; --champagne-soft:rgba(198,161,91,.16);
+    --shadow:0 24px 60px rgba(0,0,0,.45); color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0B241B; --surface:#0F3326; --panel:#0D2C21;
+    --fg:#F1ECDE; --dim:#AEBCAF; --faint:#7E8D80;
+    --line:rgba(241,236,222,.12); --hair:rgba(241,236,222,.06); --inputbg:rgba(241,236,222,.05);
+    --forest:#0F573F; --champagne:#C6A15B; --champagne-bright:#D8BC82; --champagne-soft:rgba(198,161,91,.16);
+    --shadow:0 24px 60px rgba(0,0,0,.45); color-scheme:dark;
+  }
   *,*::before,*::after{box-sizing:border-box;}
   body{margin:0;background:
-      radial-gradient(1100px 500px at 50% -10%,rgba(203,174,116,.10),transparent 60%),var(--bg);
+      radial-gradient(1100px 500px at 50% -10%,rgba(169,130,60,.05),transparent 60%),var(--bg);
     color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.55;}
-  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:60;}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60;}
   h1,h2,h3{margin:0;text-wrap:balance;}
   .wrap{max-width:1060px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px));}
   .eyebrow{font:700 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--champagne);}
-  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--champagne);color:var(--champagne-ink);font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px;border:none;cursor:pointer;text-decoration:none;font-family:var(--body);transition:transform .15s;}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--forest);color:var(--on-forest);font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px;border:none;cursor:pointer;text-decoration:none;font-family:var(--body);transition:transform .15s;}
   .btn:hover{transform:translateY(-2px);}
   .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--fg);}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
   header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:70;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair);}
   .nav-in{display:flex;align-items:center;gap:20px;padding-block:15px;}
-  .brand{font-weight:900;font-size:20px;}.brand b{color:var(--champagne);}
+  .brand{font-weight:900;font-size:20px;}.brand b{color:var(--forest);}
   .nav-in .back{margin-left:auto;font:600 13px/1 var(--body);color:var(--dim);text-decoration:none;}
   .nav-in .back:hover{color:var(--fg);}
 
