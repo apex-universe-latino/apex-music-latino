@@ -13,8 +13,8 @@ export default function Shield({ className = '' }: { className?: string }) {
           <stop offset="1" stopColor="#7a0000" />
         </linearGradient>
         <linearGradient id="sh-dark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2a1a1a" />
-          <stop offset="1" stopColor="#111111" />
+          <stop offset="0" stopColor="#0E4A37" />
+          <stop offset="1" stopColor="#0A3528" />
         </linearGradient>
         <clipPath id="sh-left"><rect x="0" y="0" width="160" height="380" /></clipPath>
         <clipPath id="sh-right"><rect x="160" y="0" width="160" height="380" /></clipPath>

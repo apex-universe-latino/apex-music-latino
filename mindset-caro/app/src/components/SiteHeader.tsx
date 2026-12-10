@@ -155,7 +155,7 @@ type Actions = { onGo: (s: string) => void; onDiag: () => void; onTalk: () => vo
 function MegaPanel({ id, group, onGo, onDiag, onTalk, onRecruit }: { id: string; group: Group } & Actions) {
   return (
     <div id={id} className="absolute inset-x-0 top-full px-4 pt-3 sm:px-6" role="region" aria-label={group.label}>
-      <div className="step-in bezel mx-auto max-w-6xl rounded-3xl border border-ink/[.06] bg-[#141414] p-6 shadow-[0_40px_80px_-20px_rgba(0,0,0,.95)]"
+      <div className="step-in bezel mx-auto max-w-6xl rounded-3xl border border-ink/[.06] bg-white p-6 shadow-[0_40px_80px_-20px_rgba(16,58,44,.18)]"
         style={{ ['--bezel-o' as string]: 0.45 }}>
         <div className="grid grid-cols-[1.5fr_.9fr_1fr] gap-6">
           <div>
