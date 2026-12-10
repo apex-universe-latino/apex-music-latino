@@ -1,0 +1,23 @@
+// Regenerate the one remaining still: liquidez-familia.webp (540x960, mega-menu "Paola, Andrés y Camilo" backdrop)
+import { chromium } from 'playwright';
+import { spawn } from 'child_process';
+import path from 'path';
+import fs from 'fs';
+import os from 'os';
+const dir = path.dirname(new URL(import.meta.url).pathname);
+const MEDIA = path.resolve(dir,'..','public','media');
+const b = await chromium.launch({ executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', args:['--no-sandbox','--headless=new'] });
+const p = await b.newPage({ viewport:{ width:540, height:960 } });
+await p.goto('file://'+path.join(dir,'stage.html'));
+await p.waitForFunction('window.__ready===true');
+await p.evaluate(()=>window.resizeStage(540,960));
+await p.evaluate(()=>document.fonts.ready);
+await p.waitForTimeout(250);
+await p.evaluate(()=>window.renderFrame('hero',2.0));
+await p.waitForTimeout(80);
+const buf = await p.screenshot({ type:'png' });
+const tmp = path.join(os.tmpdir(),'familia.png'); fs.writeFileSync(tmp, buf);
+await new Promise((res,rej)=>{const f=spawn('ffmpeg',['-y','-i',tmp,'-vf','scale=540:960','-q:v','82',`${MEDIA}/frames/liquidez-familia.webp`],{stdio:'inherit'});f.on('close',c=>c===0?res():rej(new Error('ffmpeg '+c)));});
+fs.unlinkSync(tmp);
+await b.close();
+console.log('liquidez-familia.webp regenerated');
