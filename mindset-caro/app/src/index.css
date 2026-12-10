@@ -11,25 +11,25 @@
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
   section[id], div[id] { scroll-margin-top: 84px; }
-  body { @apply bg-dark text-white font-sans antialiased; }
-  ::selection { background: #e60000; color: #fff; }
-  :focus-visible { outline: 2px solid #ff1a1a; outline-offset: 3px; }
+  body { @apply bg-dark text-ink font-sans antialiased; }
+  ::selection { background: rgba(169,130,60,.22); color: #15231C; }
+  :focus-visible { outline: 2px solid #0E4A37; outline-offset: 3px; }
 }
 
 @layer components {
-  .eyebrow { @apply font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-crimson-glow; }
+  .eyebrow { @apply font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-champagne; }
   .btn-primary {
     @apply relative isolate inline-flex items-center justify-center gap-2 rounded-xl bg-crimson px-6 py-4 text-base font-extrabold text-white
-           shadow-[0_10px_30px_-10px_rgba(230,0,0,.8)] transition-transform duration-200 hover:bg-crimson-glow active:scale-[.98] min-h-[52px];
+           shadow-[0_12px_30px_-12px_rgba(14,74,55,.55)] transition-transform duration-200 hover:bg-crimson-glow active:scale-[.98] min-h-[52px];
   }
   .btn-ghost {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-4 text-base font-bold text-white
-           transition-colors hover:border-white/60 min-h-[52px];
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl border border-ink/20 px-6 py-4 text-base font-bold text-ink
+           transition-colors hover:border-ink/50 min-h-[52px];
   }
-  .btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-dark px-6 py-4 text-base font-extrabold text-white min-h-[52px] hover:bg-black; }
+  .btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-4 text-base font-extrabold text-white min-h-[52px] hover:opacity-90; }
   .section { @apply px-4 sm:px-6 py-20 sm:py-28; }
   .wrap { @apply mx-auto max-w-6xl; }
-  .h2 { @apply text-[2.1rem] leading-[1.05] sm:text-5xl font-black tracking-[-0.03em]; }
+  .h2 { @apply font-display text-[2.1rem] leading-[1.05] sm:text-5xl font-bold tracking-[-0.03em]; }
   .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 }
 

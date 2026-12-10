@@ -9,7 +9,7 @@ export default function Shield({ className = '' }: { className?: string }) {
       aria-label="Escudo dividido en dos: Seguro y Ahorro, que se unen en un solo blindaje">
       <defs>
         <linearGradient id="sh-red" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff1a1a" />
+          <stop offset="0" stopColor="#0E5A41" />
           <stop offset="1" stopColor="#7a0000" />
         </linearGradient>
         <linearGradient id="sh-dark" x1="0" y1="0" x2="0" y2="1">
@@ -25,7 +25,7 @@ export default function Shield({ className = '' }: { className?: string }) {
       </defs>
 
       {/* soft halo */}
-      <ellipse cx="160" cy="200" rx="150" ry="170" fill="#e60000" opacity=".10" />
+      <ellipse cx="160" cy="200" rx="150" ry="170" fill="#0E4A37" opacity=".10" />
 
       <g className="shield-l">
         <path d={SHIELD} clipPath="url(#sh-left)" fill="url(#sh-red)" />
@@ -39,13 +39,13 @@ export default function Shield({ className = '' }: { className?: string }) {
       </g>
 
       <g className="shield-r">
-        <path d={SHIELD} clipPath="url(#sh-right)" fill="url(#sh-dark)" stroke="#e60000" strokeOpacity=".5" strokeWidth="2" />
+        <path d={SHIELD} clipPath="url(#sh-right)" fill="url(#sh-dark)" stroke="#0E4A37" strokeOpacity=".5" strokeWidth="2" />
         {/* rising bars = ahorro */}
         {bars.map((b) => {
           const h = 16 + b * 13;
           return (
             <rect key={b} className="bar-grow" x={186 + b * 19} y={174 - h} width="12" height={h} rx="2"
-              fill={b === 4 ? '#e60000' : '#f3f1ec'} fillOpacity={b === 4 ? 1 : 0.25 + b * 0.15}
+              fill={b === 4 ? '#0E4A37' : '#f3f1ec'} fillOpacity={b === 4 ? 1 : 0.25 + b * 0.15}
               style={{ ['--d' as string]: `${1.1 + b * 0.12}s` }} />
           );
         })}
@@ -54,8 +54,8 @@ export default function Shield({ className = '' }: { className?: string }) {
       </g>
 
       {/* the seam lights up when they lock */}
-      <line className="seam" x1="160" y1="20" x2="160" y2="360" stroke="#ff1a1a" strokeWidth="3" filter="url(#sh-glow)" />
-      <path className="seam" d={SHIELD} fill="none" stroke="#ff1a1a" strokeWidth="2.5" filter="url(#sh-glow)" />
+      <line className="seam" x1="160" y1="20" x2="160" y2="360" stroke="#0E5A41" strokeWidth="3" filter="url(#sh-glow)" />
+      <path className="seam" d={SHIELD} fill="none" stroke="#0E5A41" strokeWidth="2.5" filter="url(#sh-glow)" />
     </svg>
   );
 }

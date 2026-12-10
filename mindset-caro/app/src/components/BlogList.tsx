@@ -21,7 +21,7 @@ export default function BlogList({ apiBase = '', basePath = '/blog' }: { apiBase
   }, [apiBase]);
 
   return (
-    <section className="mx-auto max-w-5xl px-6 py-16 text-white">
+    <section className="mx-auto max-w-5xl px-6 py-16 text-ink">
       <div className="font-mono text-[11px] tracking-[3px] text-crimson-glow">BLOG</div>
       <h1 className="mt-3 text-4xl font-extrabold tracking-tight">Aprende conmigo</h1>
 
@@ -31,8 +31,8 @@ export default function BlogList({ apiBase = '', basePath = '/blog' }: { apiBase
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts?.map((p) => (
           <a key={p.slug} href={`${basePath}/${p.slug}`}
-             className="group overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 transition hover:border-crimson">
-            <div className="aspect-[16/9] bg-neutral-900" style={p.cover_url && !RETIRED_ASSET_RE.test(p.cover_url) ? { backgroundImage: `url(${p.cover_url})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined} />
+             className="group overflow-hidden rounded-2xl border border-ink/10 bg-dark-light transition hover:border-crimson">
+            <div className="aspect-[16/9] bg-dark-light" style={p.cover_url && !RETIRED_ASSET_RE.test(p.cover_url) ? { backgroundImage: `url(${p.cover_url})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined} />
             <div className="p-5">
               {!!p.tags?.length && <div className="font-mono text-[10px] uppercase tracking-wide text-crimson-glow">{p.tags[0]}</div>}
               <h2 className="mt-1 text-lg font-bold leading-snug group-hover:text-crimson-glow">{p.title}</h2>
