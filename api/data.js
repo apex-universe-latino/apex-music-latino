@@ -142,6 +142,38 @@ async function handleProxy(req, res) {
 // uses: ingest_lead -> fan_access_redeem -> record_profiling_answers_by_key.
 const LEGACY_LEAD_SOURCES = ['flip-form', 'roulette', 'calculator'];
 const LEAD_SOURCE_RE = /^[a-z0-9][a-z0-9_-]{1,39}$/;
+const SOURCE_LABELS = {
+  'flip-form': 'Diagnóstico', roulette: 'Ruleta', calculator: 'Calculadora',
+  'blindaje-diagnostico': 'Diagnóstico Blindaje Patrimonial', bot: 'Caro IA (bot)', 'whatsapp-cta': 'Botón WhatsApp',
+};
+const sourceLabel = (s) => SOURCE_LABELS[s] || s;
+
+// Notify Carolina's WhatsApp of a new lead (best-effort). Two providers, in order:
+//   • CallMeBot  — free, one recipient. Env: CALLMEBOT_APIKEY (Carolina registers once).
+//   • WhatsApp Cloud API — Env: WHATSAPP_TOKEN + WHATSAPP_PHONE_ID (needs an approved template
+//     for business-initiated messages outside the 24h window).
+// Recipient: LEAD_NOTIFY_WHATSAPP (default 573125603585 = +57 312 560 3585).
+async function notifyWhatsAppLead({ text, isTest }) {
+  if (isTest) return 'skipped_test';
+  const to = String(process.env.LEAD_NOTIFY_WHATSAPP || '573125603585').replace(/[^0-9]/g, '');
+  if (!to) return 'no_recipient';
+  const cmbKey = process.env.CALLMEBOT_APIKEY;
+  if (cmbKey) {
+    const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent('+' + to)}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(cmbKey)}`;
+    try { const r = await withTimeout((s) => fetch(url, { signal: s }), 6000); return r.ok ? 'ok_callmebot' : `error_${r.status}`; }
+    catch (e) { return `error:${e.message}`; }
+  }
+  const waToken = process.env.WHATSAPP_TOKEN, waPhoneId = process.env.WHATSAPP_PHONE_ID;
+  if (waToken && waPhoneId) {
+    try {
+      const r = await withTimeout((s) => fetch(`https://graph.facebook.com/v21.0/${waPhoneId}/messages`, {
+        method: 'POST', headers: { Authorization: `Bearer ${waToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }), signal: s }), 6000);
+      return r.ok ? 'ok_cloud' : `error_${r.status}`;
+    } catch (e) { return `error:${e.message}`; }
+  }
+  return 'not_configured';
+}
 const TEST_EMAIL_RE = /@gsd500bpo\.com$/i;
 
 function leadAnswers(b) {
@@ -422,6 +454,20 @@ async function handleLead(req, res) {
     tasks.push(emailTask);
   }
 
+  // Notify Carolina's WhatsApp (best-effort). Test leads never reach her.
+  const waText = [
+    `🔔 Nuevo lead — ${sourceLabel(source)}`,
+    row.nombre ? `Nombre: ${row.nombre}` : null,
+    row.whatsapp ? `WhatsApp: ${row.whatsapp}` : null,
+    row.email ? `Email: ${row.email}` : null,
+    row.objective ? `Objetivo: ${row.objective}` : null,
+    result?.score != null ? `Puntaje blindaje: ${result.score}` : null,
+    row.coverage_cop ? `Cobertura sugerida: $${Number(row.coverage_cop).toLocaleString('es-CO')} COP` : null,
+    'mindsetcaro.com',
+  ].filter(Boolean).join('\n');
+  const waTask = notifyWhatsAppLead({ text: waText, isTest }).catch((e) => `error:${e.message}`);
+  tasks.push(waTask);
+
   // CUBO FRM: the lead + answers land in Carolina's Rolodex.
   const cuboTask = forwardLeadToCubo({
     source, nombre: row.nombre, email: row.email, whatsapp: row.whatsapp,
@@ -433,10 +479,12 @@ async function handleLead(req, res) {
   await Promise.allSettled(tasks);
   const cubo = await cuboTask;
   const email = await emailTask;
+  const wa = await waTask;
   if (cubo.status === 'error') console.error('[mindset-caro] CUBO forward failed:', cubo.error);
+  if (typeof wa === 'string' && wa.startsWith('error')) console.error('[mindset-caro] WhatsApp notify failed:', wa);
 
   const delivered = modelos === 'ok' || email === 'ok' || /^(ok|ingested)/.test(cubo.status);
-  const sinks = { modelos, email, cubo: cubo.status };
+  const sinks = { modelos, email, cubo: cubo.status, whatsapp: wa };
   if (!delivered) return res.status(503).json({ ok: false, error: 'No lead sink available', sinks });
   return res.status(200).json({ ok: true, id: saved?.id, cubo: cubo.status, sinks });
 }

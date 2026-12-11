@@ -15,11 +15,12 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden px-4 pb-20 pt-10 sm:px-6 sm:pb-28 sm:pt-20">
-      <div aria-hidden className="pointer-events-none absolute -top-48 right-[-10%] h-[520px] w-[720px] rounded-full bg-crimson/[.13] blur-[130px]" />
+      <div aria-hidden className="pointer-events-none absolute -top-48 right-[-10%] h-[520px] w-[720px] rounded-full bg-champagne/[.16] blur-[130px]" />
+      <div aria-hidden className="pointer-events-none absolute top-24 left-[-12%] h-[420px] w-[560px] rounded-full bg-crimson/[.07] blur-[140px]" />
       <div className="wrap relative grid items-center gap-12 md:grid-cols-[1.1fr_.9fr] lg:gap-16">
         <div>
           <p className="eyebrow mb-6 !text-ink/55">Seguro de vida · ahorro · inversión</p>
-          <h1 className="text-[3.1rem] font-black leading-[.92] tracking-[-0.045em] min-[400px]:text-[3.4rem] sm:text-7xl lg:text-[5.4rem]">
+          <h1 className="font-display text-[3.6rem] font-bold leading-[.92] tracking-[-0.045em] min-[400px]:text-[4rem] sm:text-8xl lg:text-[6.4rem]">
             <span className="kin-w" style={{ ['--i' as string]: 0 }}>Blindaje</span>{' '}
             <span className="kin-w text-crimson" style={{ ['--i' as string]: 1 }}>Patrimonial</span>
           </h1>

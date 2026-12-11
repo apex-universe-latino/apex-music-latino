@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@import url("fonts/fonts.css");
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+.card{position:relative;width:1200px;height:630px;background:#FFFFFF;
+  background-image:
+    radial-gradient(620px 420px at 6% -10%, rgba(236,230,216,.75), rgba(255,255,255,0) 60%),
+    radial-gradient(560px 420px at 102% 8%, rgba(169,130,60,.12), rgba(255,255,255,0) 58%),
+    radial-gradient(640px 560px at 100% 108%, rgba(14,74,55,.08), rgba(255,255,255,0) 60%);
+  display:flex;align-items:center;gap:56px;padding:72px 80px;font-family:'Inter',sans-serif;color:#15231C}
+.shieldwrap{flex:0 0 330px;display:flex;align-items:center;justify-content:center;position:relative}
+.shieldwrap .glow{position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,90,65,.16),rgba(255,255,255,0) 68%)}
+.col{flex:1}
+.eyebrow{font-family:'Space Grotesk';font-weight:700;font-size:24px;letter-spacing:.26em;text-transform:uppercase;color:#A9823C;margin-bottom:22px}
+h1{font-family:'Space Grotesk';font-weight:700;font-size:104px;line-height:.96;letter-spacing:-.025em;color:#15231C}
+h1 .ac{color:#0E4A37}
+.sub{font-size:33px;color:#51605A;margin-top:26px;font-weight:600}
+.row{display:flex;align-items:center;gap:22px;margin-top:40px}
+.pill{background:#0E4A37;color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:26px;border-radius:999px;padding:16px 32px;box-shadow:0 16px 36px rgba(14,74,55,.26)}
+.url{font-family:'Space Grotesk';font-weight:500;font-size:30px;color:#51605A;letter-spacing:.01em}
+.badge{position:absolute;left:0;top:14px;display:inline-flex;align-items:center;gap:12px;background:#fff;border:1.5px solid rgba(21,35,28,.1);border-radius:999px;padding:12px 22px;font-family:'Space Grotesk';font-weight:700;font-size:19px;letter-spacing:.14em;color:#51605A;text-transform:uppercase;box-shadow:0 10px 26px rgba(14,74,55,.08)}
+.badge .d{width:11px;height:11px;border-radius:50%;background:#A9823C}
+</style></head><body>
+<div class="card">
+  <div class="shieldwrap">
+    <div class="glow"></div>
+    <svg width="300" height="300" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 24px 44px rgba(14,74,55,.28))">
+      <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E5A41"/><stop offset="1" stop-color="#0A3528"/></linearGradient></defs>
+      <path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z" fill="url(#sg)" stroke="#0E4A37" stroke-width="1"/>
+      <path d="M8.3 12l2.6 2.6 5-5" fill="none" stroke="#CBAE74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="col">
+    <div class="badge"><span class="d"></span>Mindset Caro · Carolina Veci</div>
+    <div style="height:54px"></div>
+    <h1>Blindaje<br><span class="ac">Patrimonial</span></h1>
+    <div class="sub">Asegura tu capital desde el día uno.</div>
+    <div class="row"><span class="pill">Diagnóstico gratis →</span><span class="url">mindsetcaro.com</span></div>
+  </div>
+</div>
+</body></html>

@@ -2,16 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Apex "bezel" rainbow — same stops as the Apex hero compose (hgrad RAIN). Used ONLY as thin
-   accents: hairlines, frame edges, CTA edge glow. No hot pink anywhere. */
+/* Accent gradient — champagne → gold → deep green. Used ONLY as thin accents:
+   hairlines, frame edges, CTA edge glow. Warm, on-brand (Blindaje Patrimonial). */
 :root {
-  --rainbow: linear-gradient(90deg, #e63946, #f4a261, #ffd166, #06d6a0, #118ab2, #7b2d8b, #e63946);
+  --rainbow: linear-gradient(90deg, #A9823C, #CBAE74, #0E4A37, #CBAE74, #A9823C);
 }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
   section[id], div[id] { scroll-margin-top: 84px; }
-  body { @apply bg-dark text-ink font-sans antialiased; }
+  body { @apply bg-dark text-ink font-sans antialiased;
+    background-color: #FFFFFF;
+    background-image:
+      radial-gradient(1100px 620px at 12% -4%, rgba(236,230,216,.60), rgba(255,255,255,0) 60%),
+      radial-gradient(900px 520px at 100% 8%, rgba(169,130,60,.08), rgba(255,255,255,0) 55%),
+      radial-gradient(1000px 900px at 95% 100%, rgba(14,74,55,.05), rgba(255,255,255,0) 60%);
+    background-attachment: fixed; }
   ::selection { background: rgba(169,130,60,.22); color: #15231C; }
   :focus-visible { outline: 2px solid #0E4A37; outline-offset: 3px; }
 }
@@ -29,7 +35,7 @@
   .btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-4 text-base font-extrabold text-white min-h-[52px] hover:opacity-90; }
   .section { @apply px-4 sm:px-6 py-20 sm:py-28; }
   .wrap { @apply mx-auto max-w-6xl; }
-  .h2 { @apply font-display text-[2.1rem] leading-[1.05] sm:text-5xl font-bold tracking-[-0.03em]; }
+  .h2 { @apply font-display text-[2.6rem] leading-[1.0] sm:text-6xl font-bold tracking-[-0.035em]; }
   .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 }
 
