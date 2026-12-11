@@ -21,15 +21,15 @@ function Flow() {
       <div className="grid grid-cols-2 gap-3 sm:gap-6">
         <div className="reveal glow-node rounded-2xl bg-gradient-to-b from-crimson/25 to-dark p-4 sm:p-6" style={{ ['--i' as string]: 0 }}>
           <ShieldCheck className="h-7 w-7 text-crimson-glow" aria-hidden />
-          <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-ink/60">Motor 1</p>
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-ink/72">Motor 1</p>
           <h3 className="mt-1 text-lg font-extrabold leading-tight sm:text-2xl">Protección desde el día 1</h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink/65 sm:text-base">Un seguro de vida que responde por tu familia si algo te pasa.</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink/78 sm:text-base">Un seguro de vida que responde por tu familia si algo te pasa.</p>
         </div>
         <div className="reveal rounded-2xl border border-ink/15 bg-dark-lighter p-4 sm:p-6" style={{ ['--i' as string]: 1 }}>
           <TrendingUp className="h-7 w-7 text-bone" aria-hidden />
-          <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-ink/60">Motor 2</p>
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-ink/72">Motor 2</p>
           <h3 className="mt-1 text-lg font-extrabold leading-tight sm:text-2xl">Ahorro invertido en el S&amp;P 500</h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink/65 sm:text-base">Las 500 empresas más grandes de EE. UU., a través de un ETF.</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink/78 sm:text-base">Las 500 empresas más grandes de EE. UU., a través de un ETF.</p>
         </div>
       </div>
 
@@ -56,7 +56,7 @@ function Flow() {
         <dl className="mt-4 divide-y divide-ink/10">
           {ROWS.map(([k, v], i) => (
             <div key={k} className="reveal flex items-center justify-between gap-4 py-3" style={{ ['--i' as string]: 6 + i * 2 }}>
-              <dt className="font-mono text-xs uppercase tracking-widest text-ink/55">{k}</dt>
+              <dt className="font-mono text-xs uppercase tracking-widest text-ink/70">{k}</dt>
               <dd className="flex items-center gap-2 text-right font-semibold">
                 {v} <Check className="h-4 w-4 shrink-0 text-crimson-glow" aria-hidden />
               </dd>

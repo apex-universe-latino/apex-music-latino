@@ -170,7 +170,7 @@ function MegaPanel({ id, group, onGo, onDiag, onTalk, onRecruit }: { id: string;
                     </span>
                     <span>
                       <span className="block font-bold text-ink">{it.label}</span>
-                      <span className="mt-0.5 block text-sm leading-snug text-ink/55">{it.desc}</span>
+                      <span className="mt-0.5 block text-sm leading-snug text-ink/70">{it.desc}</span>
                     </span>
                   </button>
                 </li>
@@ -179,13 +179,13 @@ function MegaPanel({ id, group, onGo, onDiag, onTalk, onRecruit }: { id: string;
           </div>
 
           <div className="border-l border-ink/[.07] pl-6">
-            <p className="eyebrow mb-3 !text-ink/45">Explora</p>
+            <p className="eyebrow mb-3 !text-ink/72">Explora</p>
             <ul className="space-y-1 text-sm font-semibold">
               <li><button type="button" onClick={() => onGo('casos')} className="flex items-center gap-2 py-1.5 text-ink/75 hover:text-ink"><PlayCircle className="h-4 w-4" aria-hidden /> Casos / Videos</button></li>
               <li><Link to="/blog" className="flex items-center gap-2 py-1.5 text-ink/75 hover:text-ink"><BookOpen className="h-4 w-4" aria-hidden /> Blog</Link></li>
               <li><a href={COMMUNITY_URL} className="flex items-center gap-2 py-1.5 text-ink/75 hover:text-ink"><Users className="h-4 w-4" aria-hidden /> Comunidad</a></li>
               <li><button type="button" onClick={onTalk} className="flex items-center gap-2 py-1.5 text-ink/75 hover:text-ink"><MessageCircle className="h-4 w-4" aria-hidden /> Habla con Caro</button></li>
-              <li className="pt-2"><button type="button" onClick={onRecruit} className="flex items-center gap-2 py-1.5 text-ink/45 hover:text-ink"><Briefcase className="h-4 w-4" aria-hidden /> Trabaja con Caro</button></li>
+              <li className="pt-2"><button type="button" onClick={onRecruit} className="flex items-center gap-2 py-1.5 text-ink/72 hover:text-ink"><Briefcase className="h-4 w-4" aria-hidden /> Trabaja con Caro</button></li>
             </ul>
           </div>
 
@@ -214,7 +214,7 @@ function FeatureCard({ img, imgPos, kicker, title, body, cta, onClick }: {
       <span className="relative">
         <span className="eyebrow block">{kicker}</span>
         <span className="mt-1 block text-xl font-black tracking-tight">{title}</span>
-        <span className="mt-1 block text-sm text-ink/65">{body}</span>
+        <span className="mt-1 block text-sm text-ink/78">{body}</span>
         <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-ink">
           {cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
         </span>
@@ -238,7 +238,7 @@ function Drawer({ onClose, onGo, onDiag, onTalk, onRecruit }: { onClose: () => v
       <div className="rainbow-line" aria-hidden />
       <div className="flex-1 overflow-y-auto px-4 pb-10 pt-6 sm:px-6">
         <button type="button" onClick={onDiag} className="btn-primary w-full">Haz tu diagnóstico gratis <ArrowRight className="h-5 w-5" /></button>
-        <p className="mt-2 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink/45">3 minutos · Sin costo · Resultado al instante</p>
+        <p className="mt-2 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-ink/72">3 minutos · Sin costo · Resultado al instante</p>
 
         {GROUPS.map((g) => (
           <div key={g.id} className="mt-8">
@@ -257,11 +257,11 @@ function Drawer({ onClose, onGo, onDiag, onTalk, onRecruit }: { onClose: () => v
 
         <div className="rainbow-divider mt-8" aria-hidden />
         <ul className="mt-4">
-          <li><button type="button" onClick={() => onGo('casos')} className={row}><PlayCircle className="h-5 w-5 shrink-0 text-ink/50" aria-hidden /> Casos / Videos</button></li>
-          <li><Link to="/blog" onClick={onClose} className={row}><BookOpen className="h-5 w-5 shrink-0 text-ink/50" aria-hidden /> Blog</Link></li>
-          <li><a href={COMMUNITY_URL} className={row}><Users className="h-5 w-5 shrink-0 text-ink/50" aria-hidden /> Comunidad</a></li>
-          <li><button type="button" onClick={onTalk} className={row}><MessageCircle className="h-5 w-5 shrink-0 text-ink/50" aria-hidden /> Habla con Caro</button></li>
-          <li><button type="button" onClick={onRecruit} className={`${row} !text-base !text-ink/55`}><Briefcase className="h-5 w-5 shrink-0 text-ink/40" aria-hidden /> Trabaja con Caro</button></li>
+          <li><button type="button" onClick={() => onGo('casos')} className={row}><PlayCircle className="h-5 w-5 shrink-0 text-ink/78" aria-hidden /> Casos / Videos</button></li>
+          <li><Link to="/blog" onClick={onClose} className={row}><BookOpen className="h-5 w-5 shrink-0 text-ink/78" aria-hidden /> Blog</Link></li>
+          <li><a href={COMMUNITY_URL} className={row}><Users className="h-5 w-5 shrink-0 text-ink/78" aria-hidden /> Comunidad</a></li>
+          <li><button type="button" onClick={onTalk} className={row}><MessageCircle className="h-5 w-5 shrink-0 text-ink/78" aria-hidden /> Habla con Caro</button></li>
+          <li><button type="button" onClick={onRecruit} className={`${row} !text-base !text-ink/70`}><Briefcase className="h-5 w-5 shrink-0 text-ink/72" aria-hidden /> Trabaja con Caro</button></li>
         </ul>
       </div>
     </div>

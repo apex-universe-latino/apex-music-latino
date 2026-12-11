@@ -25,13 +25,13 @@ export default function Compare() {
           {ROWS.map((r, i) => (
             <div key={r.t} className="reveal rounded-2xl border border-ink/10 bg-dark p-5" style={{ ['--i' as string]: i }}>
               <div className="flex items-start gap-4">
-                <r.icon className="mt-1 h-6 w-6 shrink-0 text-ink/60" aria-hidden />
+                <r.icon className="mt-1 h-6 w-6 shrink-0 text-ink/72" aria-hidden />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-lg font-extrabold">{r.t}</h3>
-                    <span className="font-mono text-[11px] uppercase tracking-widest text-ink/50">{r.tag}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-ink/78">{r.tag}</span>
                   </div>
-                  <p className="mt-1 text-ink/65">{r.d}</p>
+                  <p className="mt-1 text-ink/78">{r.d}</p>
                   <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-ink/10" aria-hidden>
                     <div className="meter-fill h-full rounded-full bg-ink/40" style={{ ['--v' as string]: r.v, ['--i' as string]: i }} />
                   </div>
@@ -55,7 +55,7 @@ export default function Compare() {
             </div>
           </div>
         </Reveal>
-        <p className="mt-4 text-xs text-ink/45">*Según las condiciones de la póliza y sujeto a aprobación de la aseguradora. Comparación cualitativa e ilustrativa.</p>
+        <p className="mt-4 text-xs text-ink/72">*Según las condiciones de la póliza y sujeto a aprobación de la aseguradora. Comparación cualitativa e ilustrativa.</p>
       </div>
     </section>
   );

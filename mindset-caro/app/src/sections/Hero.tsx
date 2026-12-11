@@ -19,13 +19,13 @@ export default function Hero() {
       <div aria-hidden className="pointer-events-none absolute top-24 left-[-12%] h-[420px] w-[560px] rounded-full bg-crimson/[.07] blur-[140px]" />
       <div className="wrap relative grid items-center gap-12 md:grid-cols-[1.1fr_.9fr] lg:gap-16">
         <div>
-          <p className="eyebrow mb-6 !text-ink/55">Seguro de vida · ahorro · inversión</p>
+          <p className="eyebrow mb-6 !text-ink/70">Seguro de vida · ahorro · inversión</p>
           <h1 className="font-display text-[3.6rem] font-bold leading-[.92] tracking-[-0.045em] min-[400px]:text-[4rem] sm:text-8xl lg:text-[6.4rem]">
             <span className="kin-w" style={{ ['--i' as string]: 0 }}>Blindaje</span>{' '}
-            <span className="kin-w text-crimson" style={{ ['--i' as string]: 1 }}>Patrimonial</span>
+            <span className="kin-w text-champagne" style={{ ['--i' as string]: 1 }}>Patrimonial</span>
           </h1>
           <p className="mt-6 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{sub}</p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/65 sm:text-lg">{body}</p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/78 sm:text-lg">{body}</p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <button type="button" onClick={openDiagnostic} className="btn-primary group">
@@ -34,8 +34,8 @@ export default function Hero() {
             </button>
             <CaroCta />
           </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45">3 minutos · Sin costo · Resultado al instante</p>
-          <p className="mt-8 max-w-md border-l border-ink/15 pl-4 text-sm leading-relaxed text-ink/55">{BIO}</p>
+          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/72">3 minutos · Sin costo · Resultado al instante</p>
+          <p className="mt-8 max-w-md border-l border-ink/15 pl-4 text-sm leading-relaxed text-ink/70">{BIO}</p>
         </div>
 
         <HeroVisual photo={photo} />
@@ -71,12 +71,12 @@ function HeroVisual({ photo }: { photo: string }) {
               <span className="block text-crimson-glow">Día 1</span>Protección activa
             </div>
             <div className="rounded-xl border border-ink/15 bg-dark/70 px-3 py-2.5 backdrop-blur">
-              <span className="block text-ink/50">Año 10</span>Tu capital + rendimientos*
+              <span className="block text-ink/78">Año 10</span>Tu capital + rendimientos*
             </div>
           </div>
         </div>
       </div>
-      <p className="mt-3 text-right font-mono text-[10px] uppercase tracking-widest text-ink/35">*Ilustrativo · según condiciones del plan</p>
+      <p className="mt-3 text-right font-mono text-[10px] uppercase tracking-widest text-ink/70">*Ilustrativo · según condiciones del plan</p>
     </div>
   );
 }

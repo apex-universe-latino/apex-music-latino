@@ -13,7 +13,7 @@ export default function QueEs() {
         <Reveal>
           <p className="eyebrow">Qué es</p>
           <h2 className="h2 mt-3 max-w-2xl">Protección y ahorro, en un solo plan.</h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/65">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/78">
             El Blindaje Patrimonial es un seguro de vida con ahorro e inversión a largo plazo. Tu capital queda protegido
             desde el primer día, y lo que ahorras se construye hacia la meta que tú elijas.
           </p>
@@ -23,7 +23,7 @@ export default function QueEs() {
             <li key={n} className="rounded-2xl border border-ink/10 bg-dark-light p-6 shadow-sm">
               <span className="num font-mono text-sm font-bold text-crimson-glow">{n}</span>
               <h3 className="mt-3 text-lg font-extrabold tracking-tight">{t}</h3>
-              <p className="mt-2 leading-relaxed text-ink/60">{d}</p>
+              <p className="mt-2 leading-relaxed text-ink/72">{d}</p>
             </li>
           ))}
         </ol>

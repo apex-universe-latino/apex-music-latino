@@ -35,7 +35,7 @@ export default function DiagCta() {
             <div className="absolute inset-3 rounded-full border-2 border-dashed border-crimson/40" />
             <div className="text-center">
               <p className="num font-mono text-7xl font-bold sm:text-8xl">{Math.round(v)}</p>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink/60">preguntas</p>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink/72">preguntas</p>
               <p className="mt-2 text-sm font-semibold text-ink/80">y sabes dónde estás parado</p>
             </div>
           </div>

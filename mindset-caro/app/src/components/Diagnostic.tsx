@@ -91,12 +91,12 @@ export default function Diagnostic({ variant, onClose }: { variant: 'modal' | 'p
     <div className={frame} style={{ ['--bezel-o' as string]: 0.5 }}>
       <div className="mb-6 flex items-center gap-3">
         {i > 0 && step.kind !== 'result' ? (
-          <button type="button" onClick={() => setI((n) => n - 1)} className="-ml-2 rounded-lg p-2 text-ink/60 hover:text-ink" aria-label="Atrás">
+          <button type="button" onClick={() => setI((n) => n - 1)} className="-ml-2 rounded-lg p-2 text-ink/72 hover:text-ink" aria-label="Atrás">
             <ChevronLeft className="h-6 w-6" />
           </button>
         ) : <span className="w-2" />}
         <div className="flex-1">
-          <div className="flex justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-ink/50">
+          <div className="flex justify-between gap-3 font-mono text-[11px] uppercase tracking-widest text-ink/78">
             <span>Diagnóstico</span>
             {step.kind !== 'result' && total > 0 && <span>{Math.min(done + 1, total)} / {total}</span>}
           </div>
@@ -105,7 +105,7 @@ export default function Diagnostic({ variant, onClose }: { variant: 'modal' | 'p
           </div>
         </div>
         {onClose && (
-          <button type="button" onClick={onClose} className="-mr-2 rounded-lg p-2 text-ink/60 hover:text-ink" aria-label="Cerrar">
+          <button type="button" onClick={onClose} className="-mr-2 rounded-lg p-2 text-ink/72 hover:text-ink" aria-label="Cerrar">
             <X className="h-6 w-6" />
           </button>
         )}
@@ -134,7 +134,7 @@ function QuestionScreen({ q, value, onAnswer }: { q: Question; value?: string; o
   return (
     <fieldset>
       <legend className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">{q.q}</legend>
-      {q.hint && <p className="mt-2 text-sm text-ink/55">{q.hint}</p>}
+      {q.hint && <p className="mt-2 text-sm text-ink/70">{q.hint}</p>}
       <div className="mt-6 grid gap-3">
         {q.options.map((o) => (
           <button key={o.value} type="button" onClick={() => onAnswer(q.key, o.value)}
@@ -166,7 +166,7 @@ function ContactScreen({ sending, initial, onSubmit }: {
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); setTouched(true); if (valid && !sending) onSubmit({ nombre, whatsapp, email, marketing }); }}>
       <h2 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">¡Listo! ¿A quién le enviamos tu Mapa de Blindaje?</h2>
-      <p className="mt-2 text-ink/60">Tu resultado aparece en pantalla al instante, y Caro te envía el mapa completo por WhatsApp.</p>
+      <p className="mt-2 text-ink/72">Tu resultado aparece en pantalla al instante, y Caro te envía el mapa completo por WhatsApp.</p>
       <div className="mt-6 space-y-4">
         <label className="block">
           <span className="mb-1.5 block text-sm font-semibold text-ink/80">Nombre *</span>
@@ -176,14 +176,14 @@ function ContactScreen({ sending, initial, onSubmit }: {
         <label className="block">
           <span className="mb-1.5 block text-sm font-semibold text-ink/80">WhatsApp *</span>
           <div className="flex">
-            <span className="flex items-center rounded-l-xl border border-r-0 border-ink/15 bg-dark-lighter px-3 font-mono text-ink/60">+57</span>
+            <span className="flex items-center rounded-l-xl border border-r-0 border-ink/15 bg-dark-lighter px-3 font-mono text-ink/72">+57</span>
             <input className={`${input} rounded-l-none`} type="tel" inputMode="tel" autoComplete="tel-national" value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)} placeholder="300 123 4567" />
           </div>
           {touched && !waOk && <span className="mt-1 block text-sm text-crimson-glow">Revisa tu número de WhatsApp (10 dígitos).</span>}
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-ink/80">Correo <span className="font-normal text-ink/45">(opcional)</span></span>
+          <span className="mb-1.5 block text-sm font-semibold text-ink/80">Correo <span className="font-normal text-ink/72">(opcional)</span></span>
           <input className={input} type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" />
           {touched && !emailOk && <span className="mt-1 block text-sm text-crimson-glow">Revisa tu correo.</span>}
         </label>
@@ -197,13 +197,13 @@ function ContactScreen({ sending, initial, onSubmit }: {
         {touched && !consent && <span className="-mt-2 block text-sm text-crimson-glow">Necesitamos tu autorización para enviarte el resultado.</span>}
         <label className="flex cursor-pointer items-start gap-3 px-3">
           <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#0E4A37]" />
-          <span className="text-sm leading-relaxed text-ink/60">Quiero recibir contenidos y novedades de Mindset Caro por WhatsApp o correo (opcional).</span>
+          <span className="text-sm leading-relaxed text-ink/72">Quiero recibir contenidos y novedades de Mindset Caro por WhatsApp o correo (opcional).</span>
         </label>
       </div>
       <button type="submit" disabled={sending} className="btn-primary mt-6 w-full disabled:opacity-60">
         {sending ? 'Calculando…' : <>Ver mi resultado <ArrowRight className="h-5 w-5" /></>}
       </button>
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-ink/45"><Lock className="h-3.5 w-3.5" /> Sin spam. Nunca pedimos datos de salud aquí.</p>
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-ink/72"><Lock className="h-3.5 w-3.5" /> Sin spam. Nunca pedimos datos de salud aquí.</p>
     </form>
   );
 }
@@ -235,7 +235,7 @@ function ResultScreen({ profile, sendFailed, retrying, onRetry }: { profile: Pro
             strokeDasharray={C} strokeDashoffset={C * (1 - s / 100)} />
         </svg>
         <div>
-          <p className="num font-mono text-5xl font-bold"><span className={s >= r.score ? 'land inline-block' : ''}>{Math.round(s)}</span><span className="text-xl text-ink/50">/100</span></p>
+          <p className="num font-mono text-5xl font-bold"><span className={s >= r.score ? 'land inline-block' : ''}>{Math.round(s)}</span><span className="text-xl text-ink/78">/100</span></p>
           <p className="mt-1 text-xl font-black">{label.title}</p>
         </div>
       </div>
@@ -243,18 +243,18 @@ function ResultScreen({ profile, sendFailed, retrying, onRetry }: { profile: Pro
 
       <div className="mt-6 grid gap-3">
         <div className="rounded-2xl border border-crimson/40 bg-crimson/10 p-5">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-ink/60">Brecha de protección estimada</p>
+          <p className="font-mono text-[11px] uppercase tracking-widest text-ink/72">Brecha de protección estimada</p>
           <p className="num mt-1 text-3xl font-black">{formatCOP(r.gap_cop)}</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink/65">
+          <p className="mt-2 text-sm leading-relaxed text-ink/78">
             Lo que le faltaría a tu familia para sostener unos {r.years_support} {r.years_support === 1 ? 'año' : 'años'} de ingresos
             {r.income_is_estimate ? ' (ingreso estimado a partir de tu capacidad de ahorro)' : ''}
             {r.covered_cop ? ', descontando una cobertura típica para el seguro que ya tienes' : ''}.
           </p>
         </div>
         <div className="rounded-2xl border border-ink/15 bg-dark p-5">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-ink/60">Tu ahorro a {YEARS} años · ilustrativo</p>
+          <p className="font-mono text-[11px] uppercase tracking-widest text-ink/72">Tu ahorro a {YEARS} años · ilustrativo</p>
           <p className="num mt-1 text-3xl font-black">{formatCOP(r.projection_low)} – {formatCOP(r.projection_cop)}</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink/65">
+          <p className="mt-2 text-sm leading-relaxed text-ink/78">
             Si apartas cerca de {formatCOP(r.monthly)} al mes para {meta}: aportarías {formatCOP(r.contributed)} en {YEARS} años. El rango usa
             rendimientos hipotéticos de {Math.round(RATE_CONSERVATIVE * 100)} % y {Math.round(RATE_MODERATE * 100)} % anual sobre el ahorro invertido en un índice S&amp;P 500.
             No es una promesa: el mercado sube y baja, y el plan real descuenta el costo de la protección.
@@ -262,7 +262,7 @@ function ResultScreen({ profile, sendFailed, retrying, onRetry }: { profile: Pro
         </div>
       </div>
 
-      <p className="mt-4 text-xs leading-relaxed text-ink/45">
+      <p className="mt-4 text-xs leading-relaxed text-ink/72">
         Supuestos ilustrativos basados en rangos, no es una cotización ni asesoría personalizada. {DISCLAIMER}
       </p>
       {sendFailed && (

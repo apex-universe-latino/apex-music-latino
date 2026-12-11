@@ -33,7 +33,7 @@ export default function Timeline() {
 
       <div className="reveal mx-auto mt-8 max-w-4xl rounded-3xl border border-ink/10 bg-dark-light p-3 sm:p-6" style={{ ['--i' as string]: 1 }}>
         <div className="flex items-baseline justify-between px-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-ink/50">Ilustrativo</span>
+          <span className="font-mono text-xs uppercase tracking-widest text-ink/78">Ilustrativo</span>
           <span className="num font-mono text-sm text-ink/80">Año <b className="text-2xl text-ink">{Math.round(year)}</b></span>
         </div>
         <svg viewBox="0 0 600 310" className="mt-2 w-full" role="img"
@@ -72,7 +72,7 @@ export default function Timeline() {
           <span className="flex items-center gap-2"><i className="inline-block h-1 w-5 rounded bg-crimson" />Costo neto de la protección</span>
         </div>
       </div>
-      <p className="mx-auto mt-4 max-w-3xl text-center text-xs leading-relaxed text-ink/45">
+      <p className="mx-auto mt-4 max-w-3xl text-center text-xs leading-relaxed text-ink/72">
         *Gráfica ilustrativa: no representa la rentabilidad ni las condiciones de un plan específico. Las rentabilidades pasadas no garantizan rentabilidades futuras.
         El resultado real depende del comportamiento del mercado y de las condiciones de la póliza.
       </p>

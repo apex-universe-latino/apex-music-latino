@@ -26,7 +26,7 @@ export default function Multi() {
                 <g.icon className="h-6 w-6" aria-hidden />
               </div>
               <h3 className="mt-5 text-xl font-extrabold tracking-tight">{g.t}</h3>
-              <p className="mt-2 leading-relaxed text-ink/65">{g.d}</p>
+              <p className="mt-2 leading-relaxed text-ink/78">{g.d}</p>
             </Reveal>
           ))}
         </div>

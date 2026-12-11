@@ -27,7 +27,7 @@ export default function Casos() {
             <p className="eyebrow">Casos</p>
             <h2 className="h2 mt-3 max-w-2xl">Tres vidas. Un mismo blindaje.</h2>
           </div>
-          <p className="max-w-sm text-ink/55">Cada persona arma su plan hacia una meta distinta. Personajes ilustrativos, no clientes reales.</p>
+          <p className="max-w-sm text-ink/70">Cada persona arma su plan hacia una meta distinta. Personajes ilustrativos, no clientes reales.</p>
         </Reveal>
 
         <div className="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
@@ -56,8 +56,8 @@ export default function Casos() {
                   </span>
                 </div>
                 <h3 className="mt-5 text-2xl font-black tracking-tight">{c.name}, {c.age}</h3>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-ink/45">{c.who}</p>
-                <p className="mt-3 leading-relaxed text-ink/65">{c.need}</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-ink/72">{c.who}</p>
+                <p className="mt-3 leading-relaxed text-ink/78">{c.need}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {c.goals.map((g) => (
                     <li key={g} className="rounded-full border border-ink/12 px-3 py-1 text-xs font-semibold text-ink/70">{g}</li>
@@ -70,7 +70,7 @@ export default function Casos() {
 
         <Reveal className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <button type="button" onClick={openDiagnostic} className="btn-ghost">¿Cuál es tu caso? Haz el diagnóstico</button>
-          <p className="text-xs text-ink/40">Casos ilustrativos. Las cifras y condiciones reales dependen de cada póliza y de la aseguradora.</p>
+          <p className="text-xs text-ink/72">Casos ilustrativos. Las cifras y condiciones reales dependen de cada póliza y de la aseguradora.</p>
         </Reveal>
       </div>
     </section>

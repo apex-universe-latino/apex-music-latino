@@ -185,23 +185,23 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-ink/10 bg-dark-light shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[600px] sm:w-[390px] sm:rounded-3xl"
       role="dialog" aria-label="Caro IA">
-      <header className="flex items-center gap-3 border-b border-ink/10 bg-gradient-to-r from-crimson-deep to-dark-light px-4 py-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-crimson font-black">C</div>
+      <header className="flex items-center gap-3 border-b border-ink/10 bg-gradient-to-r from-crimson to-crimson-glow px-4 py-3 text-white">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 font-black text-white">C</div>
         <div className="flex-1">
-          <p className="font-extrabold leading-tight">Caro IA</p>
-          <p className="text-xs text-ink/60">Asistente virtual automática de Carolina</p>
+          <p className="font-extrabold leading-tight text-white">Caro IA</p>
+          <p className="text-xs text-white/75">Asistente virtual automática de Carolina</p>
         </div>
-        <button type="button" onClick={onClose} className="rounded-lg p-2 text-ink/70 hover:text-ink" aria-label="Cerrar chat"><X className="h-5 w-5" /></button>
+        <button type="button" onClick={onClose} className="rounded-lg p-2 text-white/80 hover:text-white" aria-label="Cerrar chat"><X className="h-5 w-5" /></button>
       </header>
 
       <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
         {msgs.map((m, k) => (
           <div key={k} className={m.from === 'user' ? 'flex justify-end' : ''}>
             <div className={`max-w-[88%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
-              m.from === 'user' ? 'rounded-br-md bg-crimson text-white' : 'rounded-bl-md bg-dark text-white/90'}`}>
+              m.from === 'user' ? 'rounded-br-md bg-crimson text-white' : 'rounded-bl-md border border-ink/10 bg-white text-ink shadow-sm'}`}>
               {m.text}
               {m.privacyLink && (
-                <span className="mt-2 block text-xs text-ink/60">
+                <span className="mt-2 block text-xs text-ink/72">
                   Soy mayor de 18 años y autorizo el tratamiento de mis datos personales (Ley 1581) según la{' '}
                   <Link to="/privacidad" target="_blank" className="underline">política de privacidad</Link>.
                 </span>
@@ -219,7 +219,7 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
             )}
           </div>
         ))}
-        {typing && <div className="w-16 rounded-2xl bg-dark px-4 py-3 text-center tracking-[0.3em] text-ink/60">···</div>}
+        {typing && <div className="w-16 rounded-2xl border border-ink/10 bg-white px-4 py-3 text-center tracking-[0.3em] text-ink/78 shadow-sm">···</div>}
         <div ref={endRef} />
       </div>
 
@@ -230,7 +230,7 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
           className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-dark px-4 py-3 text-base text-ink placeholder-ink/35 focus:border-crimson focus:outline-none disabled:opacity-50" />
         <button type="submit" className="rounded-xl bg-crimson px-4 text-white hover:bg-crimson-glow" aria-label="Enviar"><Send className="h-5 w-5" /></button>
       </form>
-      <p className="px-4 pb-3 text-[11px] leading-snug text-ink/40">Respuestas informativas, no son asesoría personalizada ni prometen rentabilidades.</p>
+      <p className="px-4 pb-3 text-[11px] leading-snug text-ink/72">Respuestas informativas, no son asesoría personalizada ni prometen rentabilidades.</p>
     </div>
   );
 }
