@@ -150,8 +150,12 @@ const sourceLabel = (s) => SOURCE_LABELS[s] || s;
 
 // Notify Carolina's WhatsApp of a new lead (best-effort). Two providers, in order:
 //   • CallMeBot  — free, one recipient. Env: CALLMEBOT_APIKEY (Carolina registers once).
-//   • WhatsApp Cloud API — Env: WHATSAPP_TOKEN + WHATSAPP_PHONE_ID (needs an approved template
-//     for business-initiated messages outside the 24h window).
+//   • WhatsApp Cloud API (Meta) — Env: WHATSAPP_TOKEN + WHATSAPP_PHONE_ID.
+//       Business-initiated messages (a lead alert, outside the 24h customer-service
+//       window) require an APPROVED template. Set WHATSAPP_TEMPLATE_NAME (+ optional
+//       WHATSAPP_TEMPLATE_LANG, default es_CO) to a UTILITY template whose body has a
+//       single {{1}} variable; we pass the lead summary into it. Without a template
+//       name we fall back to a plain text message (only delivers inside the 24h window).
 // Recipient: LEAD_NOTIFY_WHATSAPP (default 573125603585 = +57 312 560 3585).
 async function notifyWhatsAppLead({ text, isTest }) {
   if (isTest) return 'skipped_test';
@@ -165,11 +169,20 @@ async function notifyWhatsAppLead({ text, isTest }) {
   }
   const waToken = process.env.WHATSAPP_TOKEN, waPhoneId = process.env.WHATSAPP_PHONE_ID;
   if (waToken && waPhoneId) {
+    const tmpl = process.env.WHATSAPP_TEMPLATE_NAME;
+    const payload = tmpl
+      ? { messaging_product: 'whatsapp', to, type: 'template',
+          template: { name: tmpl, language: { code: process.env.WHATSAPP_TEMPLATE_LANG || 'es_CO' },
+            components: [{ type: 'body', parameters: [{ type: 'text', text: text.replace(/\n/g, ' · ').slice(0, 900) }] }] } }
+      : { messaging_product: 'whatsapp', to, type: 'text', text: { body: text } };
     try {
       const r = await withTimeout((s) => fetch(`https://graph.facebook.com/v21.0/${waPhoneId}/messages`, {
         method: 'POST', headers: { Authorization: `Bearer ${waToken}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messaging_product: 'whatsapp', to, type: 'text', text: { body: text } }), signal: s }), 6000);
-      return r.ok ? 'ok_cloud' : `error_${r.status}`;
+        body: JSON.stringify(payload), signal: s }), 6000);
+      if (r.ok) return tmpl ? 'ok_cloud_template' : 'ok_cloud_text';
+      const d = await r.json().catch(() => null);
+      console.error('[mindset-caro] WhatsApp Cloud API error:', r.status, JSON.stringify(d).slice(0, 300));
+      return `error_${r.status}`;
     } catch (e) { return `error:${e.message}`; }
   }
   return 'not_configured';
