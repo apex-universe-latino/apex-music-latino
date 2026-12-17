@@ -27,3 +27,16 @@ The aesthetic is a high-end, cinematic digital void designed for the future of L
 *   **Intentional Asymmetry:** Hero elements are often offset to create a cinematic pace and movement.
 *   **Whitespace Authority:** Generous negative space is used to ensure the UI feels premium and "uncluttered."
 *   **Layering Principle:** Depth is communicated through background tonal shifts (Level 0 Void to Level 3 Glass), mimicking physical layers in a dark studio.
+
+## 6. Logo oficial (aprobado 2026-12-17 — variación 3, "Púrpura profundo")
+Archivos: `Branding /final/kit/` (`logo.html`, `apex-logo.css`, `crown_white.png`, PNGs exportados).
+
+*   **Estructura (de arriba a abajo):** corona blanca con anillo completo (nunca recortar el anillo) → **APEX** → **MUSIC** → **LATINO**, centrado.
+*   **Pirámide invertida:** APEX es la línea más ancha, MUSIC un poco más angosta, LATINO la más angosta (proporción aprox. 100% / 86% / 72%).
+*   **Tamaño de la corona:** 4.2× la altura de APEX (corona protagonista).
+*   **Tipografía:** Outfit (la fuente principal del sitio). APEX 800, MUSIC 600, LATINO 300. El texto se hace más pequeño y más claro hacia abajo.
+*   **Color:** solo APEX lleva color. Degradado púrpura profundo: #4C1D95 → #7C3AED → #A855F7 → #C026D3 → #FF2D95. MUSIC blanco (#FFFFFF). LATINO gris claro (#9AA6B2).
+*   **Movimiento (web y video):** el degradado de APEX se desliza de ida y vuelta por la familia púrpura-rosa (7 s, ease-in-out, `alternate`). Se desactiva con "reducir movimiento".
+*   **Fondo:** oscuro (#0B0D10 o #000). No usar sobre fondos claros sin versión invertida.
+*   **Perfil (Facebook, WhatsApp, Instagram):** solo la corona centrada, porque las plataformas recortan en círculo.
+*   **Idioma:** todo el contenido público en español.

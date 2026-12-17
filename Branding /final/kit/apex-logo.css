@@ -1,0 +1,13 @@
+/* Apex Music Latino — logo oficial (variación 3, púrpura profundo). Font: Outfit 300/600/800 */
+.aml-logo{display:inline-flex;flex-direction:column;align-items:center;font-family:'Outfit',sans-serif;line-height:1;font-size:80px}
+.aml-crown{width:4.2em;height:4.2em;background:url(crown_white.png) center/contain no-repeat}
+.aml-apex,.aml-music,.aml-latino{white-space:nowrap;text-align:center}
+.aml-apex{margin-top:.28em;font-weight:800;letter-spacing:.32em;margin-right:-.32em;
+ background:linear-gradient(90deg,#4c1d95,#7c3aed,#a855f7,#c026d3,#ff2d95,#c026d3,#7c3aed,#4c1d95);
+ background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:aml-colors 7s ease-in-out infinite alternate}
+.aml-music{margin-top:.1em;font-size:.62em;font-weight:600;letter-spacing:.49em;margin-right:-.49em;color:#fff}
+.aml-latino{margin-top:.12em;font-size:.4em;font-weight:300;letter-spacing:.62em;margin-right:-.62em;color:#9aa6b2}
+/* colors slide back and forth through the purple family */
+@keyframes aml-colors{0%{background-position:0% 0}100%{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.aml-apex{animation:none}}
