@@ -28,6 +28,13 @@
         { "source": "/assets/:path*", "has": [{ "type": "host", "value": "mindsetcaro.com" }], "destination": "/mindset-caro/assets/:path*" },
         { "source": "/assets/:path*", "has": [{ "type": "host", "value": "www.mindsetcaro.com" }], "destination": "/mindset-caro/assets/:path*" },
 
+        { "source": "/trabaja-con-caro", "has": [{ "type": "host", "value": "mindsetcaro.com" }], "destination": "/mindset-caro/trabaja-con-caro/index.html" },
+        { "source": "/contacto", "has": [{ "type": "host", "value": "mindsetcaro.com" }], "destination": "/mindset-caro/contacto/index.html" },
+        { "source": "/baja", "has": [{ "type": "host", "value": "mindsetcaro.com" }], "destination": "/mindset-caro/baja/index.html" },
+        { "source": "/trabaja-con-caro", "has": [{ "type": "host", "value": "www.mindsetcaro.com" }], "destination": "/mindset-caro/trabaja-con-caro/index.html" },
+        { "source": "/contacto", "has": [{ "type": "host", "value": "www.mindsetcaro.com" }], "destination": "/mindset-caro/contacto/index.html" },
+        { "source": "/baja", "has": [{ "type": "host", "value": "www.mindsetcaro.com" }], "destination": "/mindset-caro/baja/index.html" },
+
         { "source": "/privacidad", "has": [{ "type": "host", "value": "mindsetcaro.com" }], "destination": "/mindset-caro/legal/privacidad.html" },
         { "source": "/terminos", "has": [{ "type": "host", "value": "mindsetcaro.com" }], "destination": "/mindset-caro/legal/terminos.html" },
         { "source": "/eliminacion-datos", "has": [{ "type": "host", "value": "mindsetcaro.com" }], "destination": "/mindset-caro/legal/eliminacion-datos.html" },

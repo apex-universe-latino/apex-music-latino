@@ -1,12 +1,11 @@
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Briefcase, Users } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import { COMMUNITY_URL } from '../config';
-import { useUi } from '../ui';
 
 /** Secondary paths, quiet on purpose: community sign-up (her CUBO page) and "Trabaja con Caro".
  *  Neither competes with the diagnostic CTA. */
 export default function Recruit() {
-  const { openBot } = useUi();
   return (
     <section id="trabaja" className="px-4 pb-20 pt-4 sm:px-6">
       <div className="wrap grid gap-4 md:grid-cols-2">
@@ -23,7 +22,7 @@ export default function Recruit() {
           </a>
         </Reveal>
         <Reveal i={1}>
-          <button type="button" onClick={() => openBot('recruit')}
+          <Link to="/trabaja-con-caro"
             className="bezel bezel-hover group flex h-full w-full items-start gap-5 rounded-3xl border border-ink/[.07] bg-dark-light p-6 text-left sm:p-8">
             <Briefcase className="h-8 w-8 shrink-0 text-ink/78" aria-hidden />
             <span className="flex-1">
@@ -32,7 +31,7 @@ export default function Recruit() {
               <span className="mt-2 block text-ink/72">Caro está formando un equipo de asesores en Colombia. Te enseña su método y te acompaña.</span>
             </span>
             <ArrowUpRight className="h-5 w-5 shrink-0 text-ink/72 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-          </button>
+          </Link>
         </Reveal>
       </div>
     </section>

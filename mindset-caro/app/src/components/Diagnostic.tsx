@@ -159,14 +159,14 @@ function ContactScreen({ sending, initial, onSubmit }: {
   const [marketing, setMarketing] = useState(false);
   const [touched, setTouched] = useState(false);
   const waOk = isValidWhatsapp(whatsapp);
-  const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const valid = nombre.trim().length >= 2 && waOk && emailOk && consent;
   const input = 'w-full rounded-xl border border-ink/15 bg-dark px-4 py-3.5 text-lg text-ink placeholder-ink/30 focus:border-crimson focus:outline-none';
 
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); setTouched(true); if (valid && !sending) onSubmit({ nombre, whatsapp, email, marketing }); }}>
       <h2 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">¡Listo! ¿A quién le enviamos tu Mapa de Blindaje?</h2>
-      <p className="mt-2 text-ink/72">Tu resultado aparece en pantalla al instante, y Caro te envía el mapa completo por WhatsApp.</p>
+      <p className="mt-2 text-ink/72">Tu resultado aparece en pantalla al instante, y Caro te responde por correo o WhatsApp.</p>
       <div className="mt-6 space-y-4">
         <label className="block">
           <span className="mb-1.5 block text-sm font-semibold text-ink/80">Nombre *</span>
@@ -183,7 +183,7 @@ function ContactScreen({ sending, initial, onSubmit }: {
           {touched && !waOk && <span className="mt-1 block text-sm text-crimson-glow">Revisa tu número de WhatsApp (10 dígitos).</span>}
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-ink/80">Correo <span className="font-normal text-ink/72">(opcional)</span></span>
+          <span className="mb-1.5 block text-sm font-semibold text-ink/80">Correo *</span>
           <input className={input} type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" />
           {touched && !emailOk && <span className="mt-1 block text-sm text-crimson-glow">Revisa tu correo.</span>}
         </label>

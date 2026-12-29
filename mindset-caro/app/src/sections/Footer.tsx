@@ -39,6 +39,8 @@ export default function Footer() {
                 <li><button type="button" onClick={() => go('casos')} className={link}>Casos</button></li>
                 <li><Link to="/blog" className={link}>Blog</Link></li>
                 <li><a href={COMMUNITY_URL} className={link}>Comunidad</a></li>
+                <li><Link to="/contacto" className={link}>Contacto</Link></li>
+                <li><Link to="/trabaja-con-caro" className={link}>Trabaja con Caro</Link></li>
                 <li><Link to="/privacidad" className={link}>Política de privacidad</Link></li>
               </ul>
             </nav>

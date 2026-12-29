@@ -13,6 +13,10 @@ export const media = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\/
  *  diagnostic / bot instead of opening a broken wa.me link. */
 export const CARO_WHATSAPP: string = (import.meta.env.VITE_CARO_WHATSAPP as string | undefined) || '';
 
+/** "Trabaja con Caro": the application form (her team app) and the WhatsApp of that page. */
+export const APPLY_URL = 'https://crm.mindsetcaro.com/socios';
+export const RECRUIT_WHATSAPP = CARO_WHATSAPP || '573125603585';
+
 /** Booking link for the free 20-min call (Calendly, Zoho Bookings…). CMS: `contact.booking_url`.
  *  Empty = the "Agenda tu llamada" button asks for the call over WhatsApp instead. */
 export const BOOKING_URL: string = (import.meta.env.VITE_CARO_BOOKING_URL as string | undefined) || '';

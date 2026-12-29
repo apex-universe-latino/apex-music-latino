@@ -1,3 +1,4 @@
+import { APPLY_URL } from '../config';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Send } from 'lucide-react';
@@ -10,7 +11,7 @@ import { postLead, captureUtm, normalizeWhatsapp, isValidWhatsapp, caroWhatsappL
 import { useUi, type BotIntent } from '../ui';
 
 type Msg = { from: 'bot' | 'user'; text: string; chips?: Chip[]; privacyLink?: boolean };
-type Mode = 'chat' | 'ask_name' | 'ask_whatsapp' | 'ask_consent' | 'done';
+type Mode = 'chat' | 'ask_name' | 'ask_whatsapp' | 'ask_email' | 'ask_consent' | 'done';
 
 const LADDER_INTROS = ['Por cierto, ', 'Una pregunta rápida: ', 'Y cuéntame, '];
 const lowerFirst = (s: string) => (s.startsWith('¿') ? '¿' + s.charAt(1).toLowerCase() + s.slice(2) : s.charAt(0).toLowerCase() + s.slice(1));
@@ -21,7 +22,7 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
   const [mode, setMode] = useState<Mode>('chat');
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
-  const draft = useRef<{ nombre: string; whatsapp: string; extra: Record<string, string> }>({ nombre: '', whatsapp: '', extra: {} });
+  const draft = useRef<{ nombre: string; whatsapp: string; email?: string; extra: Record<string, string> }>({ nombre: '', whatsapp: '', extra: {} });
   const ladderAnswered = useRef(0);
   const faqCount = useRef(0);
   const started = useRef<BotIntent | null>(null);
@@ -49,9 +50,10 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
   useEffect(() => { if (open && mode !== 'chat' && mode !== 'done') inputRef.current?.focus(); }, [mode, open]);
 
   function startRecruit() {
-    draft.current.extra = { interes_trabajar_con_caro: 'Sí' };
-    bot({ text: '¡Qué bueno que te interese! Caro está formando un equipo de asesores en Colombia y te enseña su método. Para contarte cómo funciona, ¿cómo te llamas?' }, 300);
-    setMode('ask_name');
+    // A job seeker is an applicant, not a client: only the application form starts the right series.
+    bot({ text: '¡Qué bueno que te interese! Caro busca personas con experiencia en ventas, para trabajo presencial en Bogotá. Postúlate aquí, toma unos 3 minutos:',
+      chips: [{ label: 'Postularme', action: `link:${APPLY_URL}` }] }, 300);
+    setMode('chat');
   }
 
   function startTalk() {
@@ -142,6 +144,14 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
     if (mode === 'ask_whatsapp') {
       if (!isValidWhatsapp(text)) { bot({ text: 'Mmm, ese número no me cuadra. Escríbelo con 10 dígitos, por ejemplo 300 123 4567.' }); return; }
       draft.current.whatsapp = normalizeWhatsapp(text);
+      bot({ text: '¿Y tu correo? Ahí te llega mi respuesta. Si prefieres solo WhatsApp, escribe «no».' });
+      setMode('ask_email');
+      return;
+    }
+    if (mode === 'ask_email') {
+      const mail = text.toLowerCase();
+      if (!/^no\b/.test(mail) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { bot({ text: 'Ese correo no me cuadra. Escríbelo de nuevo, o escribe «no».' }); return; }
+      draft.current.email = mail.includes('@') ? mail : '';
       bot({ text: 'Último paso: para que Caro te contacte necesito tu autorización.', privacyLink: true,
         chips: [{ label: 'Soy mayor de 18 y autorizo', action: 'consent:yes' }, { label: 'No, gracias', action: 'consent:no' }] });
       setMode('ask_consent');
@@ -161,7 +171,7 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
     if (Object.keys(draft.current.extra).length) {
       for (const [k, v] of Object.entries(draft.current.extra)) p.answers[k] = v;
     }
-    const contact = { nombre: draft.current.nombre, whatsapp: draft.current.whatsapp, email: p.contact?.email || '' };
+    const contact = { nombre: draft.current.nombre, whatsapp: draft.current.whatsapp, email: draft.current.email || p.contact?.email || '' };
     const r = visit1Done(p) ? computeResult(p) : null;
     const ok = await postLead({
       source: 'bot', ...contact, answers: p.answers,
@@ -172,7 +182,7 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
     saveProfile({ ...p, contact: { ...contact } });
     bot({
       text: ok
-        ? `¡Listo, ${contact.nombre.split(' ')[0]}! Caro te escribirá por WhatsApp. Mientras tanto, puedes hacer tu diagnóstico gratis.`
+        ? `¡Listo, ${contact.nombre.split(' ')[0]}! Caro te escribe ${contact.email ? 'por correo o WhatsApp' : 'por WhatsApp'}. Mientras tanto, puedes hacer tu diagnóstico gratis.`
         : 'Uy, no pude enviar tus datos en este momento. Inténtalo de nuevo en un rato o haz el diagnóstico.',
       chips: [{ label: 'Hacer mi diagnóstico', action: 'diag' }, ...FAQ_CHIPS.slice(0, 2)],
     });
@@ -180,7 +190,7 @@ export default function CaroBot({ open, intent, onClose }: { open: boolean; inte
   }
 
   if (!open) return null;
-  const placeholder = mode === 'ask_name' ? 'Tu nombre' : mode === 'ask_whatsapp' ? 'Tu WhatsApp' : 'Escribe tu pregunta…';
+  const placeholder = mode === 'ask_name' ? 'Tu nombre' : mode === 'ask_whatsapp' ? 'Tu WhatsApp' : mode === 'ask_email' ? 'Tu correo' : 'Escribe tu pregunta…';
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-ink/10 bg-dark-light shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[600px] sm:w-[390px] sm:rounded-3xl"

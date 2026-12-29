@@ -54,6 +54,17 @@ export async function postLead(p: LeadPayload): Promise<boolean> {
   }
 }
 
+/** Contact form: true only when the message itself was stored in Carolina's inbox. */
+export async function postContact(p: Record<string, unknown>): Promise<boolean> {
+  try {
+    const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) });
+    if (r.ok) track('Contact', { source: 'contacto' });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
 /** Fire an analytics event if a pixel / gtag is ever installed on the page. No-op otherwise. */
 export function track(event: string, params: Record<string, unknown> = {}) {
   try {

@@ -3,7 +3,9 @@ import { Routes, Route, useParams, useLocation } from 'react-router-dom';
 import BlogList from './components/BlogList';
 import BlogPost from './components/BlogPost';
 import Landing from './pages/Landing';
+import Contacto from './pages/Contacto';
 import Privacidad from './pages/Privacidad';
+import TrabajaConCaro from './pages/TrabajaConCaro';
 import Footer from './sections/Footer';
 import BotBubble from './components/BotBubble';
 import StickyCta from './components/StickyCta';
@@ -88,6 +90,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/diagnostico" element={<DiagnosticoPage />} />
+            <Route path="/trabaja-con-caro" element={<TrabajaConCaro />} />
+            <Route path="/contacto" element={<Contacto />} />
             <Route path="/privacidad" element={<Privacidad />} />
             <Route path="/blog" element={<BlogList apiBase="" />} />
             <Route path="/blog/:slug" element={<BlogPostWrapper />} />
@@ -96,7 +100,7 @@ export default function App() {
         </main>
 
         <Footer />
-        {pathname !== '/diagnostico' && <StickyCta />}
+        {!['/diagnostico', '/trabaja-con-caro', '/contacto'].includes(pathname) && <StickyCta />}
 
         {diagOpen && (
           <div className="fixed inset-0 z-50 overflow-y-auto bg-dark/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Diagnóstico de Blindaje Patrimonial">

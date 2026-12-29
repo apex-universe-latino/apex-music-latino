@@ -349,6 +349,7 @@ async function handleLead(req, res) {
   const utm = (typeof b.utm === 'object' && b.utm) || {};
   const answers = leadAnswers(b);
   const result = leadResult(b);
+  const isContact = source === 'contacto';
   const consent = (typeof b.consent === 'object' && b.consent) || {};
   const row = {
     source,
@@ -427,7 +428,7 @@ async function handleLead(req, res) {
   let emailTask = Promise.resolve(isTest ? 'skipped_test' : 'not_configured');
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
   const notifyTo = process.env.LEAD_NOTIFY_EMAIL || 'info@mindsetcaro.com';
-  if (RESEND_API_KEY && !isTest) {
+  if (RESEND_API_KEY && !isTest && !isContact) {   // a contact message is already in her inbox
     const label = {
       'flip-form': 'Diagnóstico', roulette: 'Ruleta', calculator: 'Calculadora',
       'blindaje-diagnostico': 'Diagnóstico Blindaje Patrimonial', bot: 'Caro IA (bot)', 'whatsapp-cta': 'Botón WhatsApp',
@@ -463,10 +464,10 @@ async function handleLead(req, res) {
         reply_to: row.email || undefined,
         subject: `🔔 Nuevo lead (${label})${row.nombre ? ' — ' + row.nombre : ''}`,
         html: `<div style="font-family:Inter,Arial,sans-serif;max-width:520px">
-          <h2 style="color:#e60000;margin:0 0 4px">Nuevo lead — Mindset Caro</h2>
+          <h2 style="color:#0e4a37;margin:0 0 4px">Nuevo lead — Mindset Caro</h2>
           <p style="color:#666;margin:0 0 16px">Capturado en mindsetcaro.com</p>
           <table style="border-collapse:collapse;font-size:14px">${rows}</table>
-          <p style="color:#999;font-size:12px;margin-top:18px">Este lead también quedó guardado en tu CUBO FRM.</p>
+          <p style="color:#999;font-size:12px;margin-top:18px">Este lead también quedó guardado en tu app: crm.mindsetcaro.com</p>
         </div>`,
       }),
     }).then((r) => (r.ok ? 'ok' : `error_${r.status}`)).catch((e) => `error: ${e.message}`);
@@ -497,6 +498,19 @@ async function handleLead(req, res) {
   // Serverless: finish the side effects before answering, or they may be cut off.
   await Promise.allSettled(tasks);
   const cubo = await cuboTask;
+  // Contact form: after the lead exists, so the message is filed under that person. This is what
+  // decides success: the person must not read "recibí tu mensaje" when it was not stored.
+  if (isContact) {
+    try {
+      await cuboRpc('tenant_contact_submit', {
+        p_slug: process.env.CUBO_ARTIST_SLUG || 'mindset-caro', p_name: row.nombre, p_email: row.email, p_phone: row.whatsapp,
+        p_message: typeof b.mensaje === 'string' ? b.mensaje : '', p_consent: consent.datos === true && consent.mayor_edad === true,
+      });
+    } catch (e) {
+      console.error('[mindset-caro] contact message not stored:', e.message);
+      return res.status(503).json({ ok: false, error: 'No pudimos guardar tu mensaje.' });
+    }
+  }
   const email = await emailTask;
   const wa = await waTask;
   if (cubo.status === 'error') console.error('[mindset-caro] CUBO forward failed:', cubo.error);
@@ -682,6 +696,27 @@ async function handleContent(req, res) {
 //   GET  ?action=posts&status=all&admin_key=...  → all (admin, incl. drafts)
 //   POST ?action=posts  { admin_key, post:{slug,title,...} }  → upsert
 // ============================================================
+// Reads published posts. The server key of this deployment can be stale (legacy keys were
+// disabled 2026-12-15, which left /blog empty), so fall back to the public key: RLS only
+// lets it see published posts.
+async function readPosts(query) {
+  const tries = [
+    { url: modelosUrl(), key: modelosServiceKey() },
+    { url: (process.env.CUBO_SUPABASE_URL || 'https://laykneyclcirdionugxt.supabase.co').replace(/\/$/, ''), key: cuboKey(), pub: true },
+  ];
+  for (const t of tries) {
+    if (!t.url || !t.key) continue;
+    try {
+      const r = await modelosFetch(`${t.url}/rest/v1/mc_posts?${query}${t.pub && !/status=eq\./.test(query) ? '&status=eq.published' : ''}`, {
+        headers: { apikey: t.key, Authorization: `Bearer ${t.key}` },
+      });
+      const rows = await r.json().catch(() => null);
+      if (r.ok && Array.isArray(rows)) return rows;
+    } catch { /* next */ }
+  }
+  return [];
+}
+
 async function handlePosts(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -690,27 +725,18 @@ async function handlePosts(req, res) {
 
   const SUPABASE_URL = modelosUrl();
   const SERVICE_KEY = modelosServiceKey();
-  const emptyRead = () => res.status(200).json(req.query.slug ? null : []);
-  if (req.method === 'GET' && (!SUPABASE_URL || !SERVICE_KEY)) return emptyRead();
-  if (!SUPABASE_URL || !SERVICE_KEY) return res.status(503).json({ error: 'Modelos Latino Supabase not configured.' });
-  const sb = { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, 'Content-Type': 'application/json' };
 
   if (req.method === 'GET') {
     const slug = req.query.slug ? `&slug=eq.${encodeURIComponent(req.query.slug)}` : '';
     const wantAll = req.query.status === 'all' && req.query.admin_key === process.env.MC_ADMIN_KEY;
     const pub = wantAll ? '' : '&status=eq.published';
     const sel = 'select=slug,title,excerpt,body,cover_url,author,tags,status,published_at,updated_at';
-    const url = `${SUPABASE_URL}/rest/v1/mc_posts?${sel}${slug}${pub}&order=published_at.desc.nullslast`;
-    try {
-      const r = await modelosFetch(url, { headers: sb });
-      const rows = await r.json().catch(() => null);
-      if (!r.ok || !Array.isArray(rows)) return emptyRead();
-      if (req.query.slug) return res.status(200).json(rows[0] || null);
-      return res.status(200).json(rows);
-    } catch {
-      return emptyRead();
-    }
+    const rows = await readPosts(`${sel}${slug}${pub}&order=published_at.desc.nullslast`);
+    return res.status(200).json(req.query.slug ? rows[0] || null : rows);
   }
+
+  if (!SUPABASE_URL || !SERVICE_KEY) return res.status(503).json({ error: 'Blog storage not configured.' });
+  const sb = { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, 'Content-Type': 'application/json' };
 
   if (req.method === 'POST') {
     const adminKey = process.env.MC_ADMIN_KEY;
@@ -780,21 +806,13 @@ async function handleSitemap(req, res) {
     const B = 'https://www.mindsetcaro.com';
     urls.push({ loc: `${B}/`, priority: '1.0' });
     urls.push({ loc: `${B}/diagnostico`, priority: '0.9' });
+    urls.push({ loc: `${B}/trabaja-con-caro`, priority: '0.7' });
+    urls.push({ loc: `${B}/contacto`, priority: '0.5' });
     urls.push({ loc: `${B}/blog`, priority: '0.7' });
     urls.push({ loc: `${B}/privacidad`, priority: '0.2' });
     urls.push({ loc: `${B}/terminos`, priority: '0.2' });
-    const SUPABASE_URL = modelosUrl();
-    const KEY = modelosServiceKey();
-    if (SUPABASE_URL && KEY) {
-      try {
-        const r = await modelosFetch(`${SUPABASE_URL}/rest/v1/mc_posts?select=slug,updated_at&status=eq.published&order=published_at.desc`, {
-          headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
-        });
-        if (r.ok) {
-          const posts = await r.json();
-          for (const p of posts) urls.push({ loc: `${B}/blog/${p.slug}`, priority: '0.6', lastmod: (p.updated_at || '').slice(0, 10) });
-        }
-      } catch { /* posts optional */ }
+    for (const p of await readPosts('select=slug,updated_at&status=eq.published&order=published_at.desc')) {
+      urls.push({ loc: `${B}/blog/${p.slug}`, priority: '0.6', lastmod: (p.updated_at || '').slice(0, 10) });
     }
   } else {
     urls = APEX_SITEMAP.map(([path, priority]) => ({ loc: `https://apexmusiclatino.com${path}`, priority }));

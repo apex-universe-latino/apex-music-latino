@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState, type ComponentType } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRight, ChevronDown, Menu, X, ShieldCheck, Workflow, Layers, Droplets, Sunset, GraduationCap, DollarSign,
   PlayCircle, BookOpen, Users, MessageCircle, Briefcase, type LucideProps,
@@ -38,6 +38,7 @@ export default function SiteHeader() {
   const { openDiagnostic, openBot } = useUi();
   const goTo = useGoToSection();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [open, setOpen] = useState<Group['id'] | null>(null);
   const [drawer, setDrawer] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -91,7 +92,7 @@ export default function SiteHeader() {
     const href = caroWhatsappLink(WA_TEXT);
     if (href) window.open(href, '_blank', 'noopener'); else openBot('talk');
   };
-  const recruit = () => { setOpen(null); setDrawer(false); openBot('recruit'); };
+  const recruit = () => { setOpen(null); setDrawer(false); navigate('/trabaja-con-caro'); };
 
   const navLink = 'rounded-full px-3 py-2 text-sm font-semibold text-ink/70 transition-colors hover:text-ink focus-visible:text-ink';
 
