@@ -24,7 +24,9 @@ const DAY: [string, string][] = [
 
 const FAQ: [string, string][] = [
   ['¿Es presencial?', 'Sí, en Bogotá y de tiempo completo.'],
-  ['¿Cómo es el pago?', 'Una parte son comisiones, que dependen de tus resultados. En la llamada ves el esquema completo y el contrato, por escrito y antes de decidir.'],
+  ['¿Cómo es el pago?', 'Salario más comisiones. Las comisiones dependen de tus resultados. En la llamada ves el esquema completo, por escrito y antes de decidir.'],
+  ['¿Qué contrato es?', 'A término indefinido. Lo ves por escrito antes de decidir.'],
+  ['¿Hay viajes?', 'Sí, viajes internacionales y convenciones. En la llamada te contamos las condiciones.'],
   ['¿Tengo que pagar algo?', 'No. Ni por postularte, ni por la formación, ni por entrar al equipo.'],
   ['¿Y si nunca he vendido seguros?', 'Si tienes experiencia comercial, lo demás se aprende. Para asesorar y presentar pólizas hay que cumplir los requisitos como intermediario de seguros, y te explicamos el proceso.'],
   ['¿Tengo que venderle a mi familia?', 'No es el plan. Trabajas con personas que pidieron información y con los clientes que vayas construyendo.'],
