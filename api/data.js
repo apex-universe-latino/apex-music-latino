@@ -304,7 +304,9 @@ async function forwardLeadToCubo({ source, nombre, email, whatsapp, answers, res
     p_external_id: null,
     p_raw: {
       creator_slug: process.env.CUBO_ARTIST_SLUG || 'mindset-caro',
-      attribution: { surface: 'mindsetcaro.com', partner: source, campaign: utm.campaign || null },
+      attribution: { surface: 'mindsetcaro.com', partner: source,
+        // CUBO keeps one label per person: the campaign and, after it, the post or ad.
+        campaign: [utm.campaign, utm.content].filter((x) => typeof x === 'string' && x).join(' · ').slice(0, 100) || null },
       consent: {
         version: 'mindsetcaro-2026-11',
         granted_at: ts,
